@@ -36,7 +36,7 @@ A step:
 
 ## Models: `public/models/<version>/`
 
-`model.glb`: metres, +X forward, +Y up, +Z the vehicle's right, ground at Y = 0. Under 25 MB, which is Cloudflare's limit for one file. Every part, fasteners included, is its own node, with its part id in the node's `extras.id`. Shared parts have the same id in every version.
+`model.glb`: metres, +X forward, +Y up, +Z the vehicle's right, ground at Y = 0. Under 25 MB, which is Cloudflare's limit for one file. The build gzips it, because Cloudflare does not. Every part, fasteners included, is its own node, with its part id in the node's `extras.id`. Shared parts have the same id in every version.
 
 `parts.json`: `{ version, name, facts, counts, parts }`, where `parts` has one entry per part or assembly. The files are built by `node model/build.mjs`, so change the model in `model/` and not here.
 

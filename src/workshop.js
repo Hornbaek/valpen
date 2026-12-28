@@ -20,7 +20,7 @@ export function workshop(app, version, go) {
       onPick: id => { if (id) pick(id); else if (part) { part = null; draw(); sync(); } },
     })).then(v => {
       if (dead) return v.destroy();
-      viewer = v; parts = [...v.model.parts.values()]; note.remove(); tools.hidden = false; draw(); sync(true);
+      viewer = v; parts = [...v.model.parts.values()].filter(p => p.kind !== 'assembly'); note.remove(); tools.hidden = false; draw(); sync(true);
     }).catch(e => { console.error(e); note.textContent = 'The 3D model did not load. Reload the page to try again. The guides still work.'; });
   } else { stage.append(drawing(version.id)); note.textContent = `The 3D model of the ${version.name} is being built. You can already read the guides.`; }
 
@@ -41,9 +41,10 @@ export function workshop(app, version, go) {
   const setStep = i => { step = i; part = null; draw(); sync(true); panel.scrollTop = 0; panel.querySelector('h2')?.focus(); };
 
   const partCard = () => {
-    const p = parts.find(x => x.id === part), b = BASIS[p?.basis] ?? BASIS.approximate, f = p?.fastener;
+    const p = viewer?.model.parts.get(part), b = BASIS[p?.basis] ?? BASIS.approximate, f = p?.fastener;
     const used = fixes.filter(g => g.steps.some(s => Object.values(s.parts ?? {}).flat().some(sel => matches(part, sel))));
     return h('section.part', h('h3', p?.name ?? part), h('p', h('strong', b[0]), '. ', b[1], p?.source && ` Source: ${typeof p.source === 'string' ? p.source : p.source.title ?? ''}`),
+      p?.note && h('p', p.note),
       f && h('p', 'Fastener: ', typeof f === 'string' ? f : [f.thread, f.length && `${f.length} long`, f.head].filter(Boolean).join(', ')),
       used.length && !guide && h('p', 'Fixes that involve this part: ', used.map((g, i) => [i ? ', ' : '', h('a', { href: `/${version.id}/fix/${g.id}` }, g.title)])),
       h('p.id', part), h('button', { onclick: () => { part = null; draw(); sync(); } }, 'Close'));
