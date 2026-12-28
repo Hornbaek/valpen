@@ -1,0 +1,109 @@
+{
+  "id": "check-differential-lock",
+  "title": "Check whether a differential lock engages",
+  "summary": "The dashboard lamp can be wrong. Lifting an axle and turning a wheel by hand shows what the lock is really doing. Owners describe several versions of this test; this is the one that keeps both wheels of the axle off the ground.",
+  "versions": [
+    "c303-tgb11",
+    "c304-tgb13",
+    "c306-tgb20"
+  ],
+  "system": "drivetrain",
+  "symptoms": [
+    "Lock lamp stays off when you engage the lock",
+    "You cannot tell whether the lock works"
+  ],
+  "difficulty": 2,
+  "safety": "Chock the wheels that stay on the ground and rest the axle on stands. Do not get under the truck for this test.",
+  "status": "sourced",
+  "tools": [
+    "Jack",
+    "Two axle stands",
+    "Wheel chocks"
+  ],
+  "steps": [
+    {
+      "title": "Lift the axle you are testing",
+      "text": "Chock the wheels that stay down. Lift the middle of the axle so both its wheels are clear of the ground, and support it on stands.",
+      "parts": {
+        "focus": [
+          "axle.rear.differential"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Set the handbrake",
+      "text": "The test needs the drive to the axle held still. With the handbrake set you do not also need to engage the front drive.",
+      "parts": {
+        "focus": [
+          "brakes.handbrake"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Turn one wheel with the lock off",
+      "text": "The wheel should turn, and the wheel on the other side should turn the opposite way.",
+      "parts": {
+        "focus": [
+          "axle.rear.hub.left",
+          "axle.rear.hub.right"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Engage the lock and try again",
+      "text": "The lock needs vacuum. Run the engine, or leave it off if the reservoir still holds. The wheel should no longer turn. If it does, the lock is not engaging.",
+      "warning": "If the engine runs, keep the gearbox in neutral and stay clear of the wheels.",
+      "parts": {
+        "focus": [
+          "axle.rear.difflock"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Decide where the fault is",
+      "text": "If the lock holds but the lamp stays off, look at the lamp circuit. If the lock does not hold, look at its vacuum supply and diaphragm.",
+      "parts": {
+        "focus": [
+          "axle.rear.difflock.actuator"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Hintere Sperre",
+      "author": "FockeWulf, Uli-RT, WJM, Yankee and FranzIbk, c303.de forum",
+      "url": "https://www.c303.de/c303-forum/index.php?topic=15311.0",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "The test, as FranzIbk describes it, with WJM's note on the handbrake. Others suggest lifting one wheel. The original lamp fault was not resolved.",
+      "date": "2025-08"
+    },
+    {
+      "id": "s2",
+      "title": "Membrane 639991",
+      "author": "Tatanka",
+      "url": "https://www.tatanka.nu/en/product/membrame",
+      "kind": "blog",
+      "accessed": "2026-12-28",
+      "supports": "The same diaphragm serves the differential locks."
+    }
+  ]
+}

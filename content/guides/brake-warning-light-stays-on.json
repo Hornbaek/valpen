@@ -1,0 +1,108 @@
+{
+  "id": "brake-warning-light-stays-on",
+  "title": "Brake warning light stays on after bleeding",
+  "summary": "Bleeding can trip the pressure warning valve. Unscrewing its switch and screwing it back in resets it.",
+  "versions": [
+    "c303-tgb11",
+    "c304-tgb13",
+    "c306-tgb20"
+  ],
+  "system": "brakes",
+  "symptoms": [
+    "Brake warning light on after bleeding or brake repairs"
+  ],
+  "difficulty": 1,
+  "safety": "The light can also mean a real loss of fluid or pressure. Rule that out first.",
+  "status": "sourced",
+  "tools": [
+    "17 mm spanner"
+  ],
+  "steps": [
+    {
+      "title": "Check fluid and look for leaks",
+      "text": "Check both reservoirs. If one is low, find out why before topping up. Check that the pedal is firm.",
+      "parts": {
+        "focus": [
+          "brakes.reservoir"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Check the handbrake and pedal switches",
+      "text": "The handbrake switch lights the same lamp. So does the pedal travel switch, which is reset by pulling its pin.",
+      "parts": {
+        "focus": [
+          "brakes.pedal"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "title": "Find the pressure warning switch",
+      "text": "It sits in the engine bay on the left side of the cab. Another owner places it on the inside of the left frame rail. It is easiest to reach from underneath.",
+      "warning": "Chock the wheels and never work under a truck held only by a jack.",
+      "parts": {
+        "focus": [
+          "brakes.warningvalve"
+        ]
+      },
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "title": "Reset it",
+      "text": "Pull the cable off, unscrew the plastic switch, screw it back in and reconnect the cable. The owner who tried this reported that the light went out. Before the next bleed, take out the switch on the chassis first, as the Tatanka guide advises.",
+      "parts": {
+        "focus": [
+          "brakes.warningvalve.switch"
+        ],
+        "remove": [
+          "brakes.warningvalve.switch"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Guide to brake refurbishment",
+      "author": "Tatanka",
+      "url": "https://www.tatanka.nu/en/page/guide-brakes",
+      "kind": "blog",
+      "accessed": "2026-12-28",
+      "supports": "The light commonly comes on after bleeding; checks to make first."
+    },
+    {
+      "id": "s2",
+      "title": "Front axle not engaged?",
+      "author": "Uli-RT and Marcus, The Portal Hub",
+      "url": "https://real4x4forums.com/PinzgauerBBS/viewtopic.php?p=77018",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Location and reset; the light went out afterwards."
+    },
+    {
+      "id": "s3",
+      "title": "strul med vakuum till in och urkoppling av 4wd",
+      "author": "Limpan4all, Volvo Valp iFokus",
+      "url": "https://volvovalp.ifokus.se/discussion/9393/strul-med-vakuum-till-in-och-urkoppling-av-4wd",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "The three switches that light the lamp, the pedal pin and the 17 mm switch.",
+      "date": "2006-03-26"
+    }
+  ]
+}

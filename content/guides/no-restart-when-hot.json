@@ -1,0 +1,84 @@
+{
+  "id": "no-restart-when-hot",
+  "title": "Engine will not restart when hot",
+  "summary": "A troubleshooting order from one long discussion. The owner did not report a confirmed cure, so treat this as a way to find the fault.",
+  "versions": [
+    "c303-tgb11",
+    "c304-tgb13",
+    "c306-tgb20"
+  ],
+  "system": "engine",
+  "symptoms": [
+    "Starts well cold but not for up to an hour after a hot stop",
+    "Starter spray makes no difference",
+    "Weak spark when hot"
+  ],
+  "difficulty": 3,
+  "safety": "Petrol is highly flammable. Do not crank the engine with an open fuel line near a spark or a hot exhaust.",
+  "status": "draft",
+  "steps": [
+    {
+      "title": "Check the spark while it is hot",
+      "text": "If starter spray does not help, suspect the spark before the fuel. Check that there is a spark, that it is strong, the timing, and the state of the plugs.",
+      "parts": {
+        "focus": [
+          "engine.sparkplugs",
+          "engine.distributor"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Swap the coil",
+      "text": "Try a known good coil. The owner's engine could be restarted hot after changing back to a different coil, although it ran less smoothly.",
+      "parts": {
+        "focus": [
+          "engine.coil"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Swap the other ignition parts one at a time",
+      "text": "Try the distributor, cap and rotor, then the leads. Change one thing at a time and write down the result.",
+      "parts": {
+        "focus": [
+          "engine.distributor"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Then look for fuel vapour",
+      "text": "The filter should not empty itself while the engine stands. If it does, look for leaks. Vapour in hot lines can be reduced with a heat shield or a spacer under the carburettors.",
+      "parts": {
+        "focus": [
+          "fuel.filter",
+          "engine.carburettor.front",
+          "engine.carburettor.rear"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Kein Start wenn Motor warm",
+      "author": "valp, tegebe, hecki28 and Friese, c303.de forum",
+      "url": "https://www.c303.de/c303-forum/index.php?topic=15689.0",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Symptoms and the order of checks. The thread ends without a confirmed fix.",
+      "date": "2026-03"
+    }
+  ]
+}

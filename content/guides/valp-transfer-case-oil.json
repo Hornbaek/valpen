@@ -1,0 +1,60 @@
+{
+  "id": "valp-transfer-case-oil",
+  "title": "Older Valp: choose oil for the transfer case",
+  "summary": "The transfer case question for a 1968 L3314: owners warn against GL-5 where the manual asks for GL-1.",
+  "versions": [
+    "l3314"
+  ],
+  "system": "drivetrain",
+  "symptoms": [
+    "Changing the transfer case oil",
+    "Not sure which oil to buy"
+  ],
+  "difficulty": 1,
+  "status": "draft",
+  "steps": [
+    {
+      "title": "Check your manual for the API class",
+      "text": "GL-1 and GL-5 are different kinds of oil, not quality grades. One owner's C202 manual asks for API GL-1, SAE 80W/90 in the transfer case.",
+      "parts": {
+        "focus": [
+          "transfercase"
+        ]
+      },
+      "specs": [
+        {
+          "label": "Transfer case oil (C202 manual, quoted by an owner)",
+          "value": "API GL-1, SAE 80W/90",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Do not use GL-5 where GL-1 is specified",
+      "text": "GL-5 can damage parts in an old gearbox. One owner runs mineral 10W-40 engine oil as a substitute for GL-1 in the gearbox and transfer case.",
+      "parts": {
+        "focus": [
+          "transfercase"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "olja i fördelningslåda",
+      "author": "Rookien, Svedis, eile and others, Volvo Valp iFokus",
+      "url": "https://volvovalp.ifokus.se/discussion/299653/olja-i-fordelningslada",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Oil classes and what owners use. No agreement on viscosity.",
+      "date": "2008-11"
+    }
+  ]
+}

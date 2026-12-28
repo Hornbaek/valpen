@@ -1,0 +1,83 @@
+{
+  "id": "valp-front-hub-grease",
+  "title": "Older Valp: grease the front hub joints",
+  "summary": "Owners mostly pack the front CV joints with molybdenum disulphide grease up to the level plug. The manuals quoted in the thread disagree about oil or grease, so check yours.",
+  "versions": [
+    "l3314"
+  ],
+  "system": "axles",
+  "symptoms": [
+    "Routine service",
+    "Oil weeping from the front swivels"
+  ],
+  "difficulty": 1,
+  "status": "sourced",
+  "tools": [
+    "Grease gun",
+    "1/2 inch drive ratchet"
+  ],
+  "supplies": [
+    {
+      "name": "MoS2 grease, one 400 g tube per hub"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Remove the level plug",
+      "text": "The plug on the hub is square, so a 1/2 inch drive ratchet fits straight into it.",
+      "parts": {
+        "focus": [
+          "axle.front.hub.left.levelplug",
+          "axle.front.hub.right.levelplug"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Fill to the plug",
+      "text": "Pump in MoS2 grease until it reaches the plug hole, and check with a finger. An owner who opened two hubs found grease at the plug but little inside, because the joint throws it outwards. Do not judge by a first look.",
+      "parts": {
+        "focus": [
+          "axle.front.cvjoint"
+        ]
+      },
+      "specs": [
+        {
+          "label": "Grease per hub (owner's figure)",
+          "value": "about 400 g",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Do not overfill",
+      "text": "Excess grease can get past to the brake shoes. Refit the plug. Some owners fit a grease nipple there for the next service.",
+      "parts": {
+        "focus": [
+          "axle.front.hub.left.levelplug",
+          "axle.front.hub.right.levelplug"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "smörjan i framnavet",
+      "author": "Svedis, preusvarg, TESSiER, Beau and others, Volvo Valp iFokus",
+      "url": "https://volvovalp.ifokus.se/discussion/90307/smorjan-i-framnavet",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Grease type, amount and method, for the C202 and 903.",
+      "date": "2007-06"
+    }
+  ]
+}

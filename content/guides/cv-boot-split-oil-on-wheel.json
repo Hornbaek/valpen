@@ -1,0 +1,179 @@
+{
+  "id": "cv-boot-split-oil-on-wheel",
+  "title": "Oil inside a front wheel: split CV boot",
+  "summary": "Oil on the inside of a front wheel usually comes from the rubber boot around the CV joint, which splits with age. Change it before mud and water get in.",
+  "versions": [
+    "c303-tgb11",
+    "c304-tgb13",
+    "c306-tgb20"
+  ],
+  "system": "axles",
+  "symptoms": [
+    "Oil streaks on the inside of a front tyre",
+    "Oil dripping near the top of the steering swivel",
+    "Clicking on tight turns if the joint is already worn"
+  ],
+  "difficulty": 4,
+  "safety": "The brake and portal assembly is heavy. Use axle stands, support it, and do not let it hang on the brake lines.",
+  "status": "sourced",
+  "supplies": [
+    {
+      "name": "CV boot (owners report good results from Tatanka, Friese and FMV)",
+      "source": "See references"
+    },
+    {
+      "name": "Gear oil for differential and portals"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Confirm it is the boot",
+      "text": "Feel around the boot for a split down in the folds. Do this before you dismantle the hub. If the boot is sound, the hub has three seals of its own that can leak.",
+      "parts": {
+        "focus": [
+          "axle.front.cvboot.left",
+          "axle.front.cvboot.right"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Stop driving if it has lost oil",
+      "text": "One owner passes on a warning from a military instructor that a joint without oil can be ruined within 20 to 30 km. Replace the boot and restore the oil first.",
+      "parts": {
+        "focus": [
+          "axle.front.cvjoint"
+        ]
+      },
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "title": "Engage the differential lock",
+      "text": "Engage it before you start. It makes the drive shaft easier to refit.",
+      "parts": {
+        "focus": [
+          "axle.front.difflock"
+        ]
+      },
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "title": "Free the brake lines without opening them",
+      "text": "Loosen the bracket that holds the brake lines to gain slack, so the assembly can come off with the lines attached. Then you do not need to bleed the brakes.",
+      "parts": {
+        "focus": [
+          "brakes.lines"
+        ]
+      },
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "title": "Lift the brake assembly aside",
+      "text": "Undo the brake drum and backplate bolts, lift the whole assembly off and rest it on a support about 15 inches (38 cm) high. The lines will not reach the ground.",
+      "warning": "Heavy. Have a second person or a support ready.",
+      "parts": {
+        "focus": [
+          "axle.front.hub.left"
+        ],
+        "remove": [
+          "axle.front.hub.left"
+        ]
+      },
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "title": "Alternative: take the portal off whole",
+      "text": "Another owner disconnects the brake lines and breathers, undoes the bolts between swivel and axle, catches the oil, and withdraws the portal with its drive shaft on a trolley jack. With this method you must bleed the brakes afterwards.",
+      "warning": "Heavy. Support it on a jack.",
+      "parts": {
+        "focus": [
+          "axle.front.portal.left"
+        ],
+        "remove": [
+          "axle.front.portal.left"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Clean out any emulsion",
+      "text": "Grey sludge means water has got in. Wipe it out with a cloth and check that the axle breather is not blocked.",
+      "parts": {
+        "focus": [
+          "axle.front.breather"
+        ],
+        "open": [
+          "axle.front.swivel.left"
+        ]
+      },
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "title": "Fit the new boot and refill",
+      "text": "Fit the new boot and reassemble. If water had got in, change the oil in the differential and portals, then change it again after a short while.",
+      "parts": {
+        "focus": [
+          "axle.front.cvboot.left"
+        ]
+      },
+      "sources": [
+        "s2",
+        "s4"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Planetary gear leak?",
+      "author": "Marcus, Ian and Hoss, The Portal Hub",
+      "url": "https://real4x4forums.com/PinzgauerBBS/viewtopic.php?p=64738",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Diagnosis, the three hub seals, removal of the whole portal. The thread does not report the final result."
+    },
+    {
+      "id": "s2",
+      "title": "CV Boot Question",
+      "author": "chosenview, roobar_and_custard and others, The Portal Hub",
+      "url": "https://real4x4forums.com/PinzgauerBBS/viewtopic.php?p=69810",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Method without opening the brake lines, breather, emulsion and oil changes."
+    },
+    {
+      "id": "s3",
+      "title": "Knakar i framvagnen när jag svänger (c303)",
+      "author": "pvjeep, Volvo Valp iFokus",
+      "url": "https://volvovalp.ifokus.se/discussion/585655/knakar-i-framvagnen-nar-jag-svanger-(c303)",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Warning about driving with a torn boot.",
+      "date": "2010-07-29"
+    },
+    {
+      "id": "s4",
+      "title": "CV Boot / Achsmanschette Erfahrung",
+      "author": "Slottinger, buzy and hecki28, c303.de forum",
+      "url": "https://www.c303.de/c303-forum/index.php?topic=15704.0",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Experience with replacement boots: one brand fits perfectly, two others show no difference after two years.",
+      "date": "2026-05"
+    }
+  ]
+}

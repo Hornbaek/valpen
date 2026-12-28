@@ -1,0 +1,131 @@
+{
+  "id": "brakes-drag-hot-drum",
+  "title": "Brakes drag and one drum runs hot",
+  "summary": "Old brake hoses can break up inside and act as a one-way valve, so the brakes stay on. The damage does not show from outside. A shoe set too tight gives the same symptom.",
+  "versions": [
+    "c303-tgb11",
+    "c304-tgb13",
+    "c306-tgb20"
+  ],
+  "system": "brakes",
+  "symptoms": [
+    "One front drum much hotter than the others after a drive",
+    "Truck slows sharply when you lift off",
+    "Wheel is hard to turn by hand when jacked up"
+  ],
+  "difficulty": 3,
+  "safety": "Brakes are safety critical. Do not drive on the road until the pedal is firm, nothing leaks, and the vehicle stops straight. If you are unsure, have a workshop check the work. Drums can be hot enough to burn.",
+  "status": "sourced",
+  "tools": [
+    "Infrared thermometer",
+    "Jack and axle stands"
+  ],
+  "supplies": [
+    {
+      "name": "Flexible brake hoses, full set",
+      "source": "Tatanka"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Compare drum temperatures",
+      "text": "Drive for about 15 minutes, then measure each drum. One owner read about 99 °F (37 °C) on three drums and about 150 °F (66 °C) on the dragging one.",
+      "parts": {
+        "focus": [
+          "axle.front.hub",
+          "axle.rear.hub"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Turn each wheel by hand",
+      "text": "Lift the hot wheel and turn it. If it drags, back the shoe adjustment off slightly and try again. That was the fix on one truck. Expect more pedal travel until all the shoes are adjusted.",
+      "parts": {
+        "focus": [
+          "axle.front.hub.left.drum",
+          "axle.front.hub.right.drum"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Check that front-wheel drive releases",
+      "text": "Front drive stuck on also causes drag. One owner traced it to a blown fuse no. 2, because the front drive stays engaged when its control loses power.",
+      "parts": {
+        "focus": [
+          "transfercase.actuator.front"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Suspect the hoses even if they look fine",
+      "text": "The lining separates inside, where you cannot see it, and stops fluid returning. One owner found it in all eight hoses, worst at the hot wheel. Brake hoses age even when the truck is parked.",
+      "parts": {
+        "focus": [
+          "brakes.hoses"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "Replace all the hoses together",
+      "text": "The advice from the owner who found this is to change every flexible hose at once.",
+      "parts": {
+        "focus": [
+          "brakes.hoses"
+        ],
+        "remove": [
+          "brakes.hoses"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Bleed and recheck",
+      "text": "Bleed from the booster first, then the wheel cylinders. Check for leaks and a firm pedal, then repeat the temperature check.",
+      "parts": {
+        "focus": [
+          "brakes.booster",
+          "brakes.wheelcylinder"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Front Axle Drag",
+      "author": "Jim Molloy, AppleTech and others, The Portal Hub",
+      "url": "https://real4x4forums.com/PinzgauerBBS/viewtopic.php?p=91372",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Temperatures, hose delamination, fuse no. 2 and adjustment. The thread does not state the model of the two trucks; it was found among C303 discussions."
+    },
+    {
+      "id": "s2",
+      "title": "Guide to brake refurbishment",
+      "author": "Tatanka",
+      "url": "https://www.tatanka.nu/en/page/guide-brakes",
+      "kind": "blog",
+      "accessed": "2026-12-28",
+      "supports": "Hoses deteriorate inside and act as a check valve; bleeding starts at the booster."
+    }
+  ]
+}

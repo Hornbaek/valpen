@@ -1,0 +1,148 @@
+{
+  "id": "valp-wrong-fluid-in-brakes",
+  "title": "Older Valp: brakes failed after the wrong fluid was added",
+  "summary": "A 9033 lost its brakes days after purchase because the reservoir had been topped up with ATF, which attacks brake seals. New seals and a full clean brought them back.",
+  "versions": [
+    "l3314"
+  ],
+  "system": "brakes",
+  "symptoms": [
+    "Brakes fade over a few days",
+    "Pedal must be pressed in stages before the brakes bite",
+    "Sludge in the reservoir, or a stiff master cylinder piston"
+  ],
+  "difficulty": 4,
+  "safety": "Brakes are safety critical. Do not drive on the road until the pedal is firm, nothing leaks, and the vehicle stops straight. If you are unsure, have a workshop check the work. Never put ATF or engine oil in a brake system.",
+  "status": "sourced",
+  "supplies": [
+    {
+      "name": "Master cylinder seal kit"
+    },
+    {
+      "name": "Wheel cylinder seal kits"
+    },
+    {
+      "name": "Denatured alcohol"
+    },
+    {
+      "name": "New brake fluid"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Rule out the booster",
+      "text": "Disconnect the booster's vacuum hose. If the symptom does not change, look at the master cylinder.",
+      "parts": {
+        "focus": [
+          "brakes.booster"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Look in the reservoir",
+      "text": "Look for sludge or fluid that is not brake fluid. Ask the previous owner what was used.",
+      "parts": {
+        "focus": [
+          "brakes.reservoir"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Remove and open the master cylinder",
+      "text": "A piston that is stiff and does not return points to swollen seals.",
+      "parts": {
+        "focus": [
+          "brakes.mastercylinder"
+        ],
+        "remove": [
+          "brakes.mastercylinder"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Flush the lines",
+      "text": "Flush the system with denatured alcohol to remove the wrong fluid. Do not over-pressurise the reservoir.",
+      "warning": "Denatured alcohol is flammable.",
+      "parts": {
+        "focus": [
+          "brakes.lines"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Renew the seals",
+      "text": "Fit new seals to the master cylinder and wheel cylinders, and hone cylinders that have deposits. Wear clean gloves, because the workshop manual warns against touching the seals with bare fingers.",
+      "parts": {
+        "focus": [
+          "brakes.mastercylinder",
+          "brakes.wheelcylinder"
+        ],
+        "open": [
+          "brakes.wheelcylinder"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Check the hoses",
+      "text": "Hoses can swell inside after contact with oil and block the flow. Replace any that are suspect.",
+      "parts": {
+        "focus": [
+          "brakes.hoses"
+        ]
+      },
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "title": "Bleed and adjust",
+      "text": "Refill with new brake fluid, bleed and adjust the shoes. The owner needed a second round of bleeding and rear adjustment before the brakes were right, and the car then passed inspection.",
+      "parts": {
+        "focus": [
+          "brakes.wheelcylinder",
+          "brakes.shoes"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "9033 med skummt bromsfel",
+      "author": "JohnA and others, Volvo Valp iFokus",
+      "url": "https://volvovalp.ifokus.se/discussion/114135/9033-med-skummt-bromsfel",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "The full repair and its confirmed result. The booster was bypassed and not rebuilt.",
+      "date": "2007-08-17"
+    },
+    {
+      "id": "s2",
+      "title": "Inga bromsar C202",
+      "author": "mudman and JohnA, Volvo Valp iFokus",
+      "url": "https://volvovalp.ifokus.se/discussion/278086/inga-bromsar-c202",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Oil in the system makes hoses swell and block.",
+      "date": "2008-10-05"
+    }
+  ]
+}

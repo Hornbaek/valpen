@@ -1,0 +1,152 @@
+{
+  "id": "brake-fluid-vanishes-booster",
+  "title": "Brake fluid disappears with no visible leak",
+  "summary": "A brake booster can leak fluid internally into its vacuum side, where the engine burns it. One owner found the upper booster full of fluid and cured that circuit with a repair kit.",
+  "versions": [
+    "c303-tgb11",
+    "c304-tgb13",
+    "c306-tgb20"
+  ],
+  "system": "brakes",
+  "symptoms": [
+    "One brake fluid reservoir empties while the truck is parked",
+    "No puddle or wet lines anywhere",
+    "Blue or white exhaust smoke at start-up",
+    "Pedal sinks"
+  ],
+  "difficulty": 4,
+  "safety": "Brakes are safety critical. Do not drive on the road until the pedal is firm, nothing leaks, and the vehicle stops straight. If you are unsure, have a workshop check the work.",
+  "status": "sourced",
+  "supplies": [
+    {
+      "name": "Brake booster repair kit",
+      "source": "Tatanka"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Work out which circuit is losing fluid",
+      "text": "There are two separate circuits, each with its own reservoir. The left reservoir feeds the rear wheel cylinder of both front wheels and the left rear wheel. The right one feeds the front cylinder of both front wheels and the right rear wheel. Note which level drops.",
+      "parts": {
+        "focus": [
+          "brakes.reservoir"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "Rule out an outside leak",
+      "text": "Check lines, hoses, wheel cylinders and every connection for fluid. If all are dry, suspect the booster on that circuit. In the reported truck the left reservoir was connected to the upper booster. Trace the line on yours to be certain.",
+      "parts": {
+        "focus": [
+          "brakes.lines",
+          "brakes.booster"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "Remove the booster and look inside",
+      "text": "Take out the suspect booster and check its vacuum side. Brake fluid in there confirms the internal leak. An experienced owner calls the removal tedious, and the rebuild itself not difficult.",
+      "parts": {
+        "focus": [
+          "brakes.booster.upper"
+        ],
+        "remove": [
+          "brakes.booster.upper"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Free the main diaphragm",
+      "text": "Pull the main diaphragm off its centre. A metal pin about 15 mm wide is then visible in the groove. An owner working on the same kind of booster on a C202 found the same retaining fork behind the diaphragm.",
+      "parts": {
+        "open": [
+          "brakes.booster.upper"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "title": "Drop out the pin",
+      "text": "Lay the booster on its side with the pin pointing down. Press the lid in very lightly to unload the pin, then lift the unit slightly and let it drop onto the bench so the pin falls out and the lid comes free.",
+      "parts": {
+        "open": [
+          "brakes.booster.upper"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Fit the repair kit",
+      "text": "Replace the seals from the kit, including the small O-ring that is easy to miss. The advice in the thread is to rebuild both boosters at once. The owner who did only one saw the other reservoir empty a few weeks later.",
+      "parts": {
+        "focus": [
+          "brakes.booster"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Refit, bleed and test",
+      "text": "Refit the booster and bleed the system, starting at the booster and then the wheel cylinders. Check for leaks and a firm pedal before driving. Reset the brake pressure warning valve if its light stays on.",
+      "parts": {
+        "focus": [
+          "brakes.booster",
+          "brakes.wheelcylinder"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Where does my brake fluid go?",
+      "author": "Marcus, Uli, Jim Molloy and others, The Portal Hub",
+      "url": "https://real4x4forums.com/PinzgauerBBS/viewtopic.php?p=92254",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Symptoms, diagnosis, how to open the booster, repair with the kit. The first circuit was cured; the later loss from the second reservoir was not resolved in the thread.",
+      "date": "2021-12"
+    },
+    {
+      "id": "s2",
+      "title": "Guide to brake refurbishment",
+      "author": "Tatanka",
+      "url": "https://www.tatanka.nu/en/page/guide-brakes",
+      "kind": "blog",
+      "accessed": "2026-12-28",
+      "supports": "Circuit layout, inspection order and bleeding from the booster first."
+    },
+    {
+      "id": "s3",
+      "title": "Hur renovera bromsservo?",
+      "author": "Rookien, Volvo Valp iFokus",
+      "url": "https://volvovalp.ifokus.se/discussion/521136/hur-renovera-bromsservo",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "The diaphragm pulls loose from the centre and exposes the retaining fork (TGB 11 booster fitted to a C202).",
+      "date": "2010-02"
+    }
+  ]
+}

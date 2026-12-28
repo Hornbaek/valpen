@@ -1,0 +1,18 @@
+name: Share a problem or a fix
+description: Something broke, and you solved it or need help solving it
+labels: [fix]
+body:
+  - type: dropdown
+    id: vehicle
+    attributes: { label: Vehicle, options: [L3314 and its variants, C303 (Tgb 11), C304 (Tgb 13), C306 (Tgb 20), Other or not sure] }
+    validations: { required: true }
+  - type: textarea
+    id: symptom
+    attributes: { label: What did you notice?, description: "Sounds, leaks, how it drives, when it happens" }
+    validations: { required: true }
+  - type: textarea
+    id: solution
+    attributes: { label: What solved it?, description: "The steps you took, in order. Leave empty if it is not solved yet." }
+  - type: textarea
+    id: sources
+    attributes: { label: Links, description: "Forum threads, videos or manual pages that helped. Photos are welcome too." }

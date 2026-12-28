@@ -1,0 +1,15 @@
+name: A guide worked, or is wrong
+description: Tell us how a guide on the site went on your vehicle
+labels: [guide]
+body:
+  - type: input
+    id: guide
+    attributes: { label: Which guide?, placeholder: Title or web address }
+    validations: { required: true }
+  - type: dropdown
+    id: result
+    attributes: { label: How did it go?, options: [It worked as written, It worked with changes, It is wrong or unsafe] }
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: What should we change? }

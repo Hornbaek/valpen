@@ -1,0 +1,116 @@
+{
+  "id": "hesitation-pulling-away",
+  "title": "Engine hesitates or stalls when pulling away",
+  "summary": "A C304 owner chased this through the carburettors and fuel system. The main cause was the ignition. Cleaning and resetting it, then synchronising the carburettors, fixed it.",
+  "versions": [
+    "c303-tgb11",
+    "c304-tgb13",
+    "c306-tgb20"
+  ],
+  "system": "engine",
+  "symptoms": [
+    "Flat spot when pulling away, then power returns",
+    "Engine sometimes stalls when setting off"
+  ],
+  "difficulty": 3,
+  "safety": "Petrol is highly flammable. Work outdoors, away from sparks, with an extinguisher at hand.",
+  "status": "sourced",
+  "tools": [
+    "Feeler gauges",
+    "Timing light",
+    "Fuel pressure gauge"
+  ],
+  "steps": [
+    {
+      "title": "Start with the ignition",
+      "text": "Clean and reset the ignition even if the parts are new. The owner had already fitted new points, condenser, cap, rotor and coil, and the ignition was still the main cause.",
+      "parts": {
+        "focus": [
+          "engine.distributor"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Check the fuel supply",
+      "text": "Look at the filter while the engine runs. Bubbles mean air is leaking in on the suction side, so check the hoses and clamps from the tank. Replace old filters and clean the pump screen.",
+      "parts": {
+        "focus": [
+          "engine.fuelpump",
+          "fuel.filter"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Measure fuel pressure",
+      "text": "Compare your reading with the target quoted in the thread.",
+      "parts": {
+        "focus": [
+          "engine.fuelpump"
+        ]
+      },
+      "specs": [
+        {
+          "label": "Fuel pressure (owner's target)",
+          "value": "about 0.25 bar",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Check the carburettor pistons",
+      "text": "Make sure both slide freely, and tighten the covers evenly so they do not bind.",
+      "parts": {
+        "focus": [
+          "engine.carburettor.front",
+          "engine.carburettor.rear"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Set both throttles equally",
+      "text": "The two throttles are set separately. Back both stop screws out, turn each in until it just touches the lever, then two full turns more. Adjust both by the same amount until the idle is right, and check that both levers open together.",
+      "parts": {
+        "focus": [
+          "engine.carburettor.linkage"
+        ]
+      },
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "\"Beschleunigungsloch\" beim Anfahren",
+      "author": "Chriz, Friese, tegebe and others, c303.de forum",
+      "url": "https://www.c303.de/c303-forum/index.php?topic=16170.0",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Symptom, fuel checks, pressure figure and the confirmed fix.",
+      "date": "2026-11"
+    },
+    {
+      "id": "s2",
+      "title": "Vergaser einstellen, aber wie?",
+      "author": "Uli-RT, c303.de forum",
+      "url": "https://www.c303.de/c303-forum/index.php?board=36;action=display;threadid=9452;prev_next=next",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Basic setting of the two throttles.",
+      "date": "2010-04-05"
+    }
+  ]
+}

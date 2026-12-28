@@ -1,0 +1,109 @@
+{
+  "id": "brakes-pull-to-one-side",
+  "title": "Truck pulls to one side when braking",
+  "summary": "An ex-Swedish army C303 failed inspection because it pulled left. Relining the rear shoes, bleeding thoroughly and adjusting made it stop straight.",
+  "versions": [
+    "c303-tgb11",
+    "c304-tgb13",
+    "c306-tgb20"
+  ],
+  "system": "brakes",
+  "symptoms": [
+    "Truck drifts to one side under braking",
+    "Fails a brake test for uneven force"
+  ],
+  "difficulty": 3,
+  "safety": "Brakes are safety critical. Do not drive on the road until the pedal is firm, nothing leaks, and the vehicle stops straight. If you are unsure, have a workshop check the work.",
+  "status": "sourced",
+  "steps": [
+    {
+      "title": "Check tyre pressures first",
+      "text": "Make sure they match side to side before you touch the brakes.",
+      "parts": {
+        "focus": [
+          "wheels"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Adjust the shoes evenly",
+      "text": "A shoe set too loose on one side makes the truck pull towards the other. Give the weaker side one more click and try again.",
+      "parts": {
+        "focus": [
+          "axle.front.hub.left.drum",
+          "axle.front.hub.right.drum"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Inspect shoes and wheel cylinders",
+      "text": "Look for leaks, rust and pistons that do not move freely, and check the linings. The owner had already changed the cylinders. New linings on all the rear shoes were part of what cured it.",
+      "parts": {
+        "focus": [
+          "brakes.shoes",
+          "brakes.wheelcylinder"
+        ],
+        "remove": [
+          "axle.rear.hub.left.drum",
+          "axle.rear.hub.right.drum"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "Bleed both circuits in the correct order",
+      "text": "Each reservoir feeds one cylinder in both front wheels and one rear wheel, so air in one circuit can upset the balance. Start at the booster.",
+      "parts": {
+        "focus": [
+          "brakes.lines",
+          "brakes.booster"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "Adjust again and test",
+      "text": "Adjust all the shoes after bleeding and test somewhere safe. The owner's pedal was still a little spongy, but the truck stopped straight and passed.",
+      "parts": {
+        "focus": [
+          "brakes.shoes"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Volvo C303 - uneven braking",
+      "author": "Steve, Ron, Uli-RT and others, The Portal Hub",
+      "url": "https://real4x4forums.com/PinzgauerBBS/viewtopic.php?p=86672",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Symptom, suggestions and the owner's confirmed fix."
+    },
+    {
+      "id": "s2",
+      "title": "Guide to brake refurbishment",
+      "author": "Tatanka",
+      "url": "https://www.tatanka.nu/en/page/guide-brakes",
+      "kind": "blog",
+      "accessed": "2026-12-28",
+      "supports": "Circuit layout, wheel cylinder inspection, bleeding from the booster first."
+    }
+  ]
+}

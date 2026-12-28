@@ -1,0 +1,135 @@
+{
+  "id": "valp-brake-pedal-needs-pumping",
+  "title": "Older Valp: brake pedal needs pumping",
+  "summary": "On the L3314 family this is usually air in the system, shoes adjusted too far from the drum, or worn master cylinder seals.",
+  "versions": [
+    "l3314"
+  ],
+  "system": "brakes",
+  "symptoms": [
+    "Pedal goes down on the first press and firms up after two or three",
+    "Pedal went soft after brake work"
+  ],
+  "difficulty": 3,
+  "safety": "Brakes are safety critical. Do not drive on the road until the pedal is firm, nothing leaks, and the vehicle stops straight. If you are unsure, have a workshop check the work.",
+  "status": "draft",
+  "tools": [
+    "Hose and jar for bleeding",
+    "A helper"
+  ],
+  "steps": [
+    {
+      "title": "Adjust every shoe",
+      "text": "Lift one wheel at a time and set each shoe until it drags lightly. Too much clearance makes the first press go deep.",
+      "parts": {
+        "focus": [
+          "brakes.shoes"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "Free seized bleed nipples patiently",
+      "text": "Soak them in oil, clean them with a wire brush and tap lightly before turning. An owner who did not wait broke one off.",
+      "parts": {
+        "focus": [
+          "brakes.wheelcylinder"
+        ]
+      },
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "title": "Press the shoes against the drum for bleeding",
+      "text": "Adjust the shoes out until they touch while you bleed. The pistons then barely move, so any air left is easy to feel in the pedal.",
+      "parts": {
+        "focus": [
+          "brakes.shoes"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "Bleed with a helper",
+      "text": "One person presses the pedal while the other opens the nipple and closes it before the pedal comes up. Allow 10 to 20 strokes per wheel and keep the reservoir full with its cap on. Owners disagree on the order: one starts at the longest line, left rear, and another starts at the front.",
+      "parts": {
+        "focus": [
+          "brakes.wheelcylinder",
+          "brakes.mastercylinder"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "title": "Reset the shoes",
+      "text": "After bleeding, back the shoes off to their normal running position.",
+      "parts": {
+        "focus": [
+          "brakes.shoes"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "If it is still soft, open the master cylinder",
+      "text": "Pressing the pedal to the floor can damage old seals. Fit a seal kit and lubricate the seals with brake grease.",
+      "parts": {
+        "focus": [
+          "brakes.mastercylinder"
+        ],
+        "open": [
+          "brakes.mastercylinder"
+        ]
+      },
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Bromsjustering",
+      "author": "gusten, VALP3314, JohnA, Svedis and ROBBAN68, Volvo Valp iFokus",
+      "url": "https://volvovalp.ifokus.se/discussion/457709/bromsjustering.",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Adjustment and two-person bleeding on a 1963 Valp. No final result reported.",
+      "date": "2009-09-09"
+    },
+    {
+      "id": "s2",
+      "title": "bromsar 903",
+      "author": "asko-valpen, ROBBAN68 and JohnA, Volvo Valp iFokus",
+      "url": "https://volvovalp.ifokus.se/discussion/553094/bromsar-903",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Seized nipples, bleeding with the shoes out. The owner reported better braking after bleeding.",
+      "date": "2010-04"
+    },
+    {
+      "id": "s3",
+      "title": "Huvudcylinder (broms) problem",
+      "author": "gusten, AndersEriksson and JohnA, Volvo Valp iFokus",
+      "url": "https://volvovalp.ifokus.se/discussion/662373/huvudcylinder-broms-problem",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Master cylinder seals and keeping the reservoir full. No final result reported.",
+      "date": "2010-07"
+    }
+  ]
+}

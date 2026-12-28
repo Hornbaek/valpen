@@ -1,0 +1,149 @@
+{
+  "id": "front-wheel-drive-stuck-or-dead",
+  "title": "Front-wheel drive will not engage or release",
+  "summary": "Vacuum holds the front drive out and a spring puts it in, so a vacuum or power fault normally leaves the truck stuck in all-wheel drive. If it never engages, look at the actuator itself.",
+  "versions": [
+    "c303-tgb11",
+    "c304-tgb13",
+    "c306-tgb20"
+  ],
+  "system": "drivetrain",
+  "symptoms": [
+    "Front drive will not switch off",
+    "Front drive light is on but the front wheels do not pull",
+    "Drag and tight steering on hard ground"
+  ],
+  "difficulty": 3,
+  "safety": "Chock the wheels that stay on the ground. A lifted truck can move if a driven wheel still touches the ground.",
+  "status": "sourced",
+  "tools": [
+    "Multimeter",
+    "Jack and axle stands"
+  ],
+  "supplies": [
+    {
+      "name": "Vacuum diaphragm for front drive and differential locks",
+      "partNumber": "639991",
+      "source": "Tatanka"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Test what the transfer case is doing",
+      "text": "With the engine off, let any stored vacuum bleed away and jack up one front wheel. The front drive should now be engaged, so the wheel should not turn freely. If it does, the transfer case is not engaging.",
+      "parts": {
+        "focus": [
+          "transfercase",
+          "axle.front.hub"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Check the fuse",
+      "text": "If the front drive will not release, check fuse no. 2. When it blew on one truck it also stopped the heater.",
+      "parts": {
+        "focus": [
+          "electrical.fusebox"
+        ]
+      },
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "title": "Check the solenoid valve and switches",
+      "text": "Listen for air at the vacuum valve ahead of the right rear door when you switch. With the engine running, one side of the valve should have battery voltage and the other 0 V. Voltage on both sides points to one of three switches: dashboard, transfer case or brake system.",
+      "parts": {
+        "focus": [
+          "vacuum.solenoid.frontdrive"
+        ]
+      },
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "title": "Check hoses and vacuum tanks",
+      "text": "A leaking hose or a tank that does not hold vacuum can keep the front drive engaged.",
+      "parts": {
+        "focus": [
+          "vacuum.lines",
+          "vacuum.tank"
+        ]
+      },
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "title": "Check the diaphragm",
+      "text": "A split diaphragm left one owner's truck stuck in 6x6. Open the actuator on the transfer case, take the diaphragm out and replace it if it is split. Work the actuator by hand to check that it moves.",
+      "parts": {
+        "focus": [
+          "transfercase.actuator.front"
+        ],
+        "open": [
+          "transfercase.actuator.front"
+        ]
+      },
+      "sources": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "title": "If it never engages, check the pushrod nuts",
+      "text": "The nuts that let the diaphragm move the pushrod can work loose over the years. Adjusting them cured one truck at almost no cost. The thread does not give the setting.",
+      "parts": {
+        "focus": [
+          "transfercase.actuator.front.pushrod"
+        ]
+      },
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Front axle not engaged?",
+      "author": "Marcus, Ian and others, The Portal Hub",
+      "url": "https://real4x4forums.com/PinzgauerBBS/viewtopic.php?p=77018",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Fail-safe behaviour, jack test, split diaphragm, and Marcus's confirmed fix by adjusting the actuator."
+    },
+    {
+      "id": "s2",
+      "title": "strul med vakuum till in och urkoppling av 4wd",
+      "author": "Limpan4all, Volvo Valp iFokus",
+      "url": "https://volvovalp.ifokus.se/discussion/9393/strul-med-vakuum-till-in-och-urkoppling-av-4wd",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Voltage test, the three switches, hoses and tanks. No final result reported.",
+      "date": "2006-03-26"
+    },
+    {
+      "id": "s3",
+      "title": "Front Axle Drag",
+      "author": "AppleTech, The Portal Hub",
+      "url": "https://real4x4forums.com/PinzgauerBBS/viewtopic.php?p=91372",
+      "kind": "forum",
+      "accessed": "2026-12-28",
+      "supports": "Fuse no. 2 as the confirmed cause. The thread does not state the truck's model."
+    },
+    {
+      "id": "s4",
+      "title": "Membrane 639991",
+      "author": "Tatanka",
+      "url": "https://www.tatanka.nu/en/product/membrame",
+      "kind": "blog",
+      "accessed": "2026-12-28",
+      "supports": "Part number and that it fits TGB 11, 13 and 20."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "l3314",
+    "name": "L3314",
+    "army": "Pltgb 903",
+    "nickname": "Valpen",
+    "wheels": "4x4",
+    "facts": "The original Valp, with the 1.8 litre B18 engine. Related army versions are Pltgb 903B, Raptgb 9033, Pvpjtgb 9031 and Pvrbtgb 9032.",
+    "source": "https://en.wikipedia.org/wiki/Volvo_L3314",
+    "model": false
+  },
+  {
+    "id": "c303-tgb11",
+    "name": "C303",
+    "army": "Tgb 11",
+    "wheels": "4x4",
+    "size": "4.35 m long, 1.93 m wide, 2.17 m high",
+    "facts": "Portal axles and the 3 litre B30 six. Built from 1974 to 1984.",
+    "source": "https://en.wikipedia.org/wiki/Volvo_C303",
+    "model": false
+  },
+  {
+    "id": "c304-tgb13",
+    "name": "C304",
+    "army": "Tgb 13",
+    "wheels": "6x6",
+    "size": "5.35 m long, 1.93 m wide, 2.17 m high",
+    "facts": "The C303 with a third axle and a longer body or chassis.",
+    "source": "https://6-wheel-drive.org/vehicles/volvo-c304-c306.html",
+    "model": false
+  },
+  {
+    "id": "c306-tgb20",
+    "name": "C306",
+    "army": "Tgb 20",
+    "wheels": "6x6",
+    "size": "6.05 m long, 2.14 m wide, 2.80 m high",
+    "facts": "The large 6x6, with a longer wheelbase and a wide canvas-covered load bed.",
+    "source": "https://6-wheel-drive.org/vehicles/volvo-c304-c306.html",
+    "model": false
+  }
+]
