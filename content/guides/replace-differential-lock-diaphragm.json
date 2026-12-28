@@ -1,0 +1,173 @@
+{
+  "id": "replace-differential-lock-diaphragm",
+  "title": "Replace a differential lock diaphragm",
+  "summary": "A split diaphragm stops the vacuum from working the lock. It can be changed without taking the axle apart, but the pull rod and stop bolt must be set correctly.",
+  "versions": [
+    "c303-tgb11",
+    "c304-tgb13",
+    "c306-tgb20"
+  ],
+  "system": "axles",
+  "symptoms": [
+    "Differential lock does not engage or release",
+    "Hissing when you use a differential lock"
+  ],
+  "difficulty": 3,
+  "safety": "Chock the wheels and support the truck on stands.",
+  "status": "sourced",
+  "tools": [
+    "Jack and axle stands",
+    "Spanners"
+  ],
+  "supplies": [
+    {
+      "name": "Vacuum diaphragm",
+      "partNumber": "639991",
+      "source": "Tatanka"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Take the wheel off",
+      "text": "The control cylinder is on the right-hand side of the axle. Loosen the wheel nuts on that side, jack the truck up and remove the wheel.",
+      "parts": {
+        "focus": [
+          "axle.rear.difflock.actuator"
+        ]
+      },
+      "sources": [
+        "m1"
+      ]
+    },
+    {
+      "title": "Remove the cover and spring",
+      "text": "Undo the bolts around the control cylinder cover. Take off the cover and the spring.",
+      "warning": "The spring pushes on the cover. Ease the bolts out evenly.",
+      "parts": {
+        "focus": [
+          "axle.rear.difflock.actuator"
+        ],
+        "open": [
+          "axle.rear.difflock.actuator"
+        ]
+      },
+      "sources": [
+        "m1"
+      ]
+    },
+    {
+      "title": "Remove the old diaphragm",
+      "text": "Hold the thrust washer and diaphragm so they do not turn, and undo the nut on the pull rod. Keep the spacer washer from the centre of the diaphragm.",
+      "parts": {
+        "focus": [
+          "axle.rear.difflock.actuator"
+        ]
+      },
+      "sources": [
+        "m1"
+      ]
+    },
+    {
+      "title": "Check the pull rod nut",
+      "text": "Engage the lock by lifting the pull rod, then check the distance between the nut with holes and the nut on the rod.",
+      "parts": {
+        "focus": [
+          "axle.rear.difflock.actuator"
+        ]
+      },
+      "specs": [
+        {
+          "label": "Distance between the nuts, lock engaged",
+          "value": "9 mm",
+          "source": "m1"
+        }
+      ],
+      "sources": [
+        "m1"
+      ]
+    },
+    {
+      "title": "Fit the new diaphragm",
+      "text": "Fit the thrust washer, the diaphragm with its spacer washer in the centre, and the outer thrust washer. Hold them still while you tighten the nut. Fit the spring with its large end against the thrust washer, then the cover, and tighten the bolts evenly.",
+      "parts": {
+        "focus": [
+          "axle.rear.difflock.actuator"
+        ]
+      },
+      "sources": [
+        "m1",
+        "s1"
+      ]
+    },
+    {
+      "title": "Set the stop bolt",
+      "text": "Loosen the lock nut on the cover bolt. Screw the bolt in until it touches the rod, back it out by the amount below and lock it.",
+      "parts": {
+        "focus": [
+          "axle.rear.difflock.actuator"
+        ]
+      },
+      "specs": [
+        {
+          "label": "Stop bolt, backed out from contact",
+          "value": "6 3/8 turns (9.2 mm)",
+          "source": "m1"
+        }
+      ],
+      "sources": [
+        "m1"
+      ]
+    },
+    {
+      "title": "Test the lock",
+      "text": "Check that the lock engages and releases properly before you refit the wheel.",
+      "parts": {
+        "focus": [
+          "axle.rear.difflock"
+        ]
+      },
+      "specs": [
+        {
+          "label": "Wheel nuts",
+          "value": "210 Nm",
+          "source": "m2"
+        }
+      ],
+      "sources": [
+        "m1",
+        "m2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "m1",
+      "title": "Volvo Service Manual, C3 series, Part 4 Power Transmission",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/section4transmission12.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Pages 46:5-7",
+      "supports": "Replacing the diaphragm and adjusting the lock. The first lines of the procedure are on page 46:5, in the previous file."
+    },
+    {
+      "id": "m2",
+      "title": "Volvo Service Manual, C3 series, Part 4 Power Transmission",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/section4transmission14.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Page 46:29",
+      "supports": "Wheel nut torque."
+    },
+    {
+      "id": "s1",
+      "title": "Membrane 639991",
+      "author": "Tatanka",
+      "url": "https://www.tatanka.nu/en/product/membrame",
+      "kind": "blog",
+      "accessed": "2026-12-28",
+      "supports": "Part number, fits TGB 11, 13 and 20."
+    }
+  ]
+}
