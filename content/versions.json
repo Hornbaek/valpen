@@ -17,7 +17,7 @@
     "size": "4.35 m long, 1.93 m wide, 2.17 m high",
     "facts": "Portal axles and the 3 litre B30 six. Built from 1974 to 1984.",
     "source": "https://en.wikipedia.org/wiki/Volvo_C303",
-    "model": false
+    "model": true
   },
   {
     "id": "c304-tgb13",
@@ -27,7 +27,7 @@
     "size": "5.35 m long, 1.93 m wide, 2.17 m high",
     "facts": "The C303 with a third axle and a longer body or chassis.",
     "source": "https://6-wheel-drive.org/vehicles/volvo-c304-c306.html",
-    "model": false
+    "model": true
   },
   {
     "id": "c306-tgb20",
@@ -37,6 +37,6 @@
     "size": "6.05 m long, 2.14 m wide, 2.80 m high",
     "facts": "The large 6x6, with a longer wheelbase and a wide canvas-covered load bed.",
     "source": "https://6-wheel-drive.org/vehicles/volvo-c304-c306.html",
-    "model": false
+    "model": true
   }
 ]

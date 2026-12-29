@@ -38,14 +38,15 @@ A step:
 
 `model.glb`: metres, +X forward, +Y up, +Z the vehicle's right, ground at Y = 0. Under 25 MB, which is Cloudflare's limit for one file. Every part, fasteners included, is its own node, with its part id in the node's `extras.id`. Shared parts have the same id in every version.
 
-`parts.json`: a list with one entry per part.
+`parts.json`: `{ version, name, facts, counts, parts }`, where `parts` has one entry per part or assembly. The files are built by `node model/build.mjs`, so change the model in `model/` and not here.
 
 | Field | Meaning |
 |---|---|
 | `id` | Hierarchical, with dots: `axle.front.hub.left.drum`, `axle.front.hub.left.drum.bolt.03` |
 | `name`, `system`, `parent`, `qtyGroup` | Shown in the parts list |
-| `fastener` | `{ thread, length, head }` |
-| `explode` | `{ direction: [x, y, z], distance }`, how the part comes off, in metres |
+| `kind` | `assembly` (no shape of its own), `part` or `fastener` |
+| `fastener` | `{ type, head, modelledDiameterMm, modelledLengthMm, verified }`. The modelled size is for drawing only until `verified` is true. A verified fastener also has `thread` and `length`. |
+| `explode` | `[x, y, z]`, this entry's own offset in metres when the vehicle is taken apart. The offsets of its parents are added to it. |
 | `basis` | `sourced`, `derived` or `approximate`. Shown on the site, so be honest. |
 | `source` | What the shape is based on |
 

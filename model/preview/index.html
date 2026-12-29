@@ -1,0 +1,8 @@
+<!doctype html><style>body{margin:0}</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">import * as T from 'three';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';import {load} from '/src/viewer/valp-model.js';
+const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(innerWidth,innerHeight);R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;document.body.append(R.domElement);
+const s=new T.Scene();s.background=new T.Color('#c9d0c4');s.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment()).texture;s.environmentIntensity=.75;const l=new T.DirectionalLight('#fff4e0',2.6);l.position.set(4,7,5);l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-4,right:4,top:4,bottom:-4});l.shadow.normalBias=.01;s.add(l);
+const g=new T.Mesh(new T.CircleGeometry(9,48),new T.MeshStandardMaterial({color:'#9a978a',roughness:1}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;s.add(g);
+const c=new T.PerspectiveCamera(30,innerWidth/innerHeight,.02,60);const v=await load('/out/'+(new URLSearchParams(location.search).get('v')||'c303-tgb11'));s.add(v.root);
+window.shot=(st,p,t,f=30,ground=true)=>{v.setState(st);v.update(1);g.visible=ground;c.fov=f;c.position.set(...p);c.lookAt(...t);c.updateProjectionMatrix();R.render(s,c);return R.info.render};
+window.pickAt=(x,y)=>{const r=new T.Raycaster();r.setFromCamera(new T.Vector2(x,y),c);return {id:v.pick(r)}};window.v=v;window.ready=1</script>
