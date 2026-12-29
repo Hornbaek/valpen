@@ -60,7 +60,7 @@ export function workshop(app, version, go) {
   };
   const partList = () => {
     if (!viewer) return h('p.empty', 'The parts list appears when the 3D model is ready.');
-    const q = query.toLowerCase(), hit = parts.filter(p => !q || `${p.name} ${p.id}`.toLowerCase().includes(q)), by = Map.groupBy(hit, p => p.system ?? 'other');
+    const q = query.toLowerCase(), hit = parts.filter(p => !q || `${p.name} ${p.id} ${p.partNo ?? ''}`.toLowerCase().includes(q)), by = Map.groupBy(hit, p => p.system ?? 'other');
     if (!hit.length) return h('p.empty', 'No part with that name.');
     return [...by].sort((a, b) => a[0].localeCompare(b[0])).map(([s, l]) => {
       const d = h('details', { open: !!q || l.some(p => p.id === part) }, h('summary', systemName(s), h('small', ` ${l.length} parts`)));
@@ -75,7 +75,7 @@ export function workshop(app, version, go) {
     const t = (id, n) => h('button', { 'aria-pressed': String(tab === id), onclick: () => { tab = id; query = ''; draw(); } }, n);
     panel.replaceChildren(...[h('div.tabs', t('fixes', `Fixes (${fixes.length})`), t('parts', viewer ? `Parts (${parts.length})` : 'Parts')),
       part && partCard(),
-      h('input', { type: 'search', id: 'search', 'aria-label': tab === 'fixes' ? 'Search fixes by symptom' : 'Search parts', placeholder: tab === 'fixes' ? 'What is wrong with it?' : 'Part name', oninput: e => { query = e.target.value; fill(); } }), list].filter(Boolean));
+      h('input', { type: 'search', id: 'search', 'aria-label': tab === 'fixes' ? 'Search fixes by symptom' : 'Search parts', placeholder: tab === 'fixes' ? 'What is wrong with it?' : 'Part name or Volvo number', oninput: e => { query = e.target.value; fill(); } }), list].filter(Boolean));
     fill();
   }
 

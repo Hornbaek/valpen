@@ -45,9 +45,10 @@ A step:
 | `id` | Hierarchical, with dots: `axle.front.hub.left.drum`, `axle.front.hub.left.drum.bolt.03` |
 | `name`, `system`, `parent`, `qtyGroup` | Shown in the parts list |
 | `kind` | `assembly` (no shape of its own), `part` or `fastener` |
-| `fastener` | `{ type, head, modelledDiameterMm, modelledLengthMm, verified }`. The modelled size is for drawing only until `verified` is true. A verified fastener also has `thread` and `length`. |
+| `fastener` | `{ type, head, modelledDiameterMm, modelledLengthMm, verified }`. The modelled size is for drawing only until `verified` is true. `head` is the text to show; it holds the printed size when there is one. |
 | `explode` | `[x, y, z]`, this entry's own offset in metres when the vehicle is taken apart. The offsets of its parents are added to it. |
 | `basis` | `sourced`, `derived` or `approximate`. Shown on the site, so be honest. |
+| `partNo` | Volvo part number, when the parts catalogue lists the part |
 | `source` | What the shape is based on |
 
 Set `"model": true` in `content/versions.json` when both files are in place.
