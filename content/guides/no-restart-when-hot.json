@@ -67,6 +67,18 @@
       "sources": [
         "s1"
       ]
+    },
+    {
+      "title": "Check the hot start valve",
+      "text": "The factory fitted a valve for this problem. At idle it vents fumes from the float chambers to the outside, so they do not make the mixture too rich to start. Check its hoses. With the throttle at idle, its control should rest against the carburettor lever with the valve piston fully up.",
+      "parts": {
+        "focus": [
+          "engine.carburettor.hotstartvalve"
+        ]
+      },
+      "sources": [
+        "m1"
+      ]
     }
   ],
   "sources": [
@@ -79,6 +91,16 @@
       "accessed": "2026-12-28",
       "supports": "Symptoms and the order of checks. The thread ends without a confirmed fix.",
       "date": "2026-03"
+    },
+    {
+      "id": "m1",
+      "title": "Volvo Service Manual, C3 series, Part 2 Engine",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/Section2Engine-4.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Pages 23:5-9",
+      "supports": "What the hot start valve does and how to set it."
     }
   ]
 }

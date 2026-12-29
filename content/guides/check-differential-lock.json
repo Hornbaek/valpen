@@ -35,14 +35,15 @@
     },
     {
       "title": "Set the handbrake",
-      "text": "The test needs the drive to the axle held still. With the handbrake set you do not also need to engage the front drive.",
+      "text": "The test needs the drive to the axle held still. With the handbrake set you do not also need to engage the front drive. The handbrake works on the propeller shaft, not on the wheels.",
       "parts": {
         "focus": [
           "brakes.handbrake"
         ]
       },
       "sources": [
-        "s1"
+        "s1",
+        "m1"
       ]
     },
     {
@@ -104,6 +105,16 @@
       "kind": "blog",
       "accessed": "2026-12-28",
       "supports": "The same diaphragm serves the differential locks."
+    },
+    {
+      "id": "m1",
+      "title": "Volvo Service Manual, C3 series, Part 5 Brakes",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/section5brakes1.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Page 50:3",
+      "supports": "The parking brake acts on the propeller shaft."
     }
   ]
 }

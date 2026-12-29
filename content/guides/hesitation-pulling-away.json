@@ -23,14 +23,32 @@
   "steps": [
     {
       "title": "Start with the ignition",
-      "text": "Clean and reset the ignition even if the parts are new. The owner had already fitted new points, condenser, cap, rotor and coil, and the ignition was still the main cause.",
+      "text": "Clean and reset the ignition even if the parts are new. The owner had already fitted new points, condenser, cap, rotor and coil, and the ignition was still the main cause. The figures below are for the civil 12 V version.",
       "parts": {
         "focus": [
           "engine.distributor"
         ]
       },
       "sources": [
-        "s1"
+        "s1",
+        "m1"
+      ],
+      "specs": [
+        {
+          "label": "Ignition timing, vacuum hose off",
+          "value": "10° BTDC at 800 rpm",
+          "source": "m1"
+        },
+        {
+          "label": "Dwell angle",
+          "value": "39–45°",
+          "source": "m1"
+        },
+        {
+          "label": "Spark plug gap",
+          "value": "0.7–0.8 mm",
+          "source": "m1"
+        }
       ]
     },
     {
@@ -48,7 +66,7 @@
     },
     {
       "title": "Measure fuel pressure",
-      "text": "Compare your reading with the target quoted in the thread.",
+      "text": "Measure between the pump and the carburettors. The owner read about 0.17 bar, which is within the factory limits.",
       "parts": {
         "focus": [
           "engine.fuelpump"
@@ -56,18 +74,19 @@
       },
       "specs": [
         {
-          "label": "Fuel pressure (owner's target)",
-          "value": "about 0.25 bar",
-          "source": "s1"
+          "label": "Fuel pressure",
+          "value": "0.15–0.28 bar (15–28 kPa)",
+          "source": "m2"
         }
       ],
       "sources": [
-        "s1"
+        "s1",
+        "m2"
       ]
     },
     {
       "title": "Check the carburettor pistons",
-      "text": "Make sure both slide freely, and tighten the covers evenly so they do not bind.",
+      "text": "Make sure both slide freely, and tighten the covers evenly so they do not bind. Check the damper oil too. It must be automatic transmission fluid, never engine oil. The owner with this fault had used 80W-90 gear oil.",
       "parts": {
         "focus": [
           "engine.carburettor.front",
@@ -75,19 +94,35 @@
         ]
       },
       "sources": [
-        "s1"
+        "s1",
+        "m3"
+      ],
+      "specs": [
+        {
+          "label": "Damper oil level",
+          "value": "about 6 mm below the top edge of the spindle",
+          "source": "m3"
+        }
       ]
     },
     {
       "title": "Set both throttles equally",
-      "text": "The two throttles are set separately. Back both stop screws out, turn each in until it just touches the lever, then two full turns more. Adjust both by the same amount until the idle is right, and check that both levers open together.",
+      "text": "Warm the engine up. Turn both throttle stop screws by the same amount until the idle is right, and check that both air valves lift equally. If the settings are completely lost, back both screws out, turn each in until it touches the lever, then two full turns more as a starting point.",
       "parts": {
         "focus": [
           "engine.carburettor.linkage"
         ]
       },
       "sources": [
-        "s2"
+        "s2",
+        "m3"
+      ],
+      "specs": [
+        {
+          "label": "Idle speed while adjusting",
+          "value": "800 rpm",
+          "source": "m3"
+        }
       ]
     }
   ],
@@ -111,6 +146,36 @@
       "accessed": "2026-12-28",
       "supports": "Basic setting of the two throttles.",
       "date": "2010-04-05"
+    },
+    {
+      "id": "m1",
+      "title": "Volvo Service Manual, C3 series, Section 3 Electrical System (civil 12 V)",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/section3electrical1.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Page 2",
+      "supports": "Ignition data. Military 24 V trucks may differ."
+    },
+    {
+      "id": "m2",
+      "title": "Volvo Service Manual, C3 series, Part 2 Engine",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/Section2Engine-1.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Page 20:5",
+      "supports": "Fuel pressure and idle speed."
+    },
+    {
+      "id": "m3",
+      "title": "Volvo Service Manual, C3 series, Part 2 Engine",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/Section2Engine-4.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Pages 23:8-11",
+      "supports": "Damper oil and carburettor setting."
     }
   ]
 }

@@ -30,7 +30,7 @@
     },
     {
       "title": "Adjust the shoes evenly",
-      "text": "A shoe set too loose on one side makes the truck pull towards the other. Give the weaker side one more click and try again.",
+      "text": "A shoe set too loose on one side makes the truck pull towards the other. Give the weaker side one more click and try again. The factory method is to turn each adjuster clockwise until the drum can only just be turned, then slacken it until the drum turns freely.",
       "parts": {
         "focus": [
           "axle.front.hub.left.drum",
@@ -38,12 +38,20 @@
         ]
       },
       "sources": [
-        "s1"
+        "s1",
+        "m1"
+      ],
+      "specs": [
+        {
+          "label": "Front adjuster spanner",
+          "value": "11/16 in",
+          "source": "m1"
+        }
       ]
     },
     {
       "title": "Inspect shoes and wheel cylinders",
-      "text": "Look for leaks, rust and pistons that do not move freely, and check the linings. The owner had already changed the cylinders. New linings on all the rear shoes were part of what cured it.",
+      "text": "Look for leaks, rust and pistons that do not move freely, and check the linings. The owner had already changed the cylinders. New linings on all the rear shoes were part of what cured it. Measure the drums while they are off.",
       "parts": {
         "focus": [
           "brakes.shoes",
@@ -56,7 +64,15 @@
       },
       "sources": [
         "s1",
-        "s2"
+        "s2",
+        "m2"
+      ],
+      "specs": [
+        {
+          "label": "Brake drum diameter, maximum",
+          "value": "282.4 mm (new: 279.4 mm)",
+          "source": "m2"
+        }
       ]
     },
     {
@@ -104,6 +120,26 @@
       "kind": "blog",
       "accessed": "2026-12-28",
       "supports": "Circuit layout, wheel cylinder inspection, bleeding from the booster first."
+    },
+    {
+      "id": "m1",
+      "title": "Volvo Service Manual, C3 series, Part 5 Brakes",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/section5brakes2.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Page 51:1",
+      "supports": "Brake shoe adjustment."
+    },
+    {
+      "id": "m2",
+      "title": "Volvo Service Manual, C3 series, Part 5 Brakes",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/section5brakes1.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Page 50:1",
+      "supports": "Drum wear limits."
     }
   ]
 }
