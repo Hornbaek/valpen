@@ -1,8 +1,9 @@
 import fs from 'fs';import path from 'path';import zlib from 'zlib';import {createHash} from 'crypto';import {pathToFileURL} from 'url';
 import {parts,reset,resetCounts,crease} from './lib.mjs';import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
+import {applyCatalogue,checkRules} from './catalogue.mjs';import './catalogue-rules.mjs';
 import {MATS} from './materials.mjs';import {versions} from './vehicle.mjs';
 const out=process.argv[2]||new URL('../public/models',import.meta.url).pathname,only=process.argv[3];
-for(const [id,v] of Object.entries(versions)){if(only&&only!==id)continue;reset();resetCounts();v.build();
+for(const [id,v] of Object.entries(versions)){if(only&&only!==id)continue;reset();resetCounts();v.build();applyCatalogue(parts,id);
  const chunks=[];let off=0;const views=[],acc=[],meshes=[],nodes=[],seen=new Map(),mn=Object.keys(MATS);let tri=0;
  const push=(b,target)=>{const pad=(4-off%4)%4;if(pad){chunks.push(Buffer.alloc(pad));off+=pad}const buf=Buffer.from(b.buffer,b.byteOffset,b.byteLength);views.push({buffer:0,byteOffset:off,byteLength:buf.length,target});chunks.push(buf);off+=buf.length;return views.length-1};
  const gc=new Map();
@@ -25,3 +26,4 @@ for(const [id,v] of Object.entries(versions)){if(only&&only!==id)continue;reset(
  const mm=[[9,9,9],[-9,-9,-9]];man.forEach(p=>{if(p.box)for(let i=0;i<3;i++){mm[0][i]=Math.min(mm[0][i],p.box[i]);mm[1][i]=Math.max(mm[1][i],p.box[i+3])}});
  console.log(id,json.counts,'tris',Math.round(tri),'unique',seen.size,'glb MB',(glb.length/1e6).toFixed(2),'gz',(zlib.gzipSync(glb).length/1e6).toFixed(2),'json MB',(js.length/1e6).toFixed(2),'bounds',JSON.stringify(mm));
 }
+if(!only)checkRules();
