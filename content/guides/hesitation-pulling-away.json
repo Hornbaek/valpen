@@ -89,8 +89,10 @@
       "text": "Make sure both slide freely, and tighten the covers evenly so they do not bind. Check the damper oil too. It must be automatic transmission fluid, never engine oil. The owner with this fault had used 80W-90 gear oil.",
       "parts": {
         "focus": [
-          "engine.carburettor.front",
-          "engine.carburettor.rear"
+          "engine.carburettor.front.air_valve",
+          "engine.carburettor.front.damper",
+          "engine.carburettor.rear.air_valve",
+          "engine.carburettor.rear.damper"
         ]
       },
       "sources": [
@@ -110,6 +112,10 @@
       "text": "Warm the engine up. Turn both throttle stop screws by the same amount until the idle is right, and check that both air valves lift equally. If the settings are completely lost, back both screws out, turn each in until it touches the lever, then two full turns more as a starting point.",
       "parts": {
         "focus": [
+          "engine.carburettor.front.idle_screw",
+          "engine.carburettor.front.lever",
+          "engine.carburettor.rear.idle_screw",
+          "engine.carburettor.rear.lever",
           "engine.carburettor.linkage"
         ]
       },
