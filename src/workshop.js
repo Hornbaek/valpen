@@ -44,6 +44,7 @@ export function workshop(app, version, go) {
     const p = viewer?.model.parts.get(part), b = BASIS[p?.basis] ?? BASIS.approximate, f = p?.fastener;
     const used = fixes.filter(g => g.steps.some(s => Object.values(s.parts ?? {}).flat().some(sel => matches(part, sel))));
     return h('section.part', h('h3', p?.name ?? part), h('p', h('strong', b[0]), '. ', b[1], p?.source && ` Source: ${typeof p.source === 'string' ? p.source : p.source.title ?? ''}`),
+      p?.partNo && h('p', `Volvo part number ${p.partNo}`),
       p?.note && h('p', p.note),
       f && h('p', 'Fastener: ', typeof f === 'string' ? f : [f.thread, f.length && `${f.length} long`, f.head].filter(Boolean).join(', ')),
       used.length && !guide && h('p', 'Fixes that involve this part: ', used.map((g, i) => [i ? ', ' : '', h('a', { href: `/${version.id}/fix/${g.id}` }, g.title)])),

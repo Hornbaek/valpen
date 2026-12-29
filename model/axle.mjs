@@ -31,7 +31,7 @@ const brake=(key,front,s)=>{const pg=front?'51-345':'51-347';
       for(const [n,d] of front?[['1',1]]:[['front',s],['rear',-s]]){const nm=front?'':', '+n,kit=front?'272597-6':'272598-4';P('piston_'+n,'Piston'+nm,move(join(cyl(.0109,.016,'x',20),move(box(.012,.007,.005),d*.013,0,0)),d*.021,.118,-.052),{mat:'alloy',ex:[d*.06,0,0]});
         P('cup_'+n,'Piston cup seal'+nm,move(ring(.0111,.004,.005,'x',20),d*.0095,.118,-.052),{mat:'rubber',cat:[pg,kit],catNote:'This number is the repair kit.',ex:[d*.035,0,0]});
         P('boot_'+n,'Dust boot'+nm,move(lathe([[.007,-.004],[.0175,-.006],[.0185,.001],[.012,.005],[.007,.005],[.007,-.004]],'x',20),d*.0285,.118,-.052),{mat:'rubber',cat:[pg,kit],catNote:'This number is the repair kit.',ex:[d*.085,0,0]})}
-      if(q>0){P('bleeder','Bleed screw',move(join(cyl(.0035,.022,'z',10),move(cyl(.005,.007,'z',6),0,0,-.007)),.008,.129,-.084),{mat:'brass',cat:[pg,'656455-3'],catNote:'One per wheel brake.',ex:[0,0,-.06]});P('bleeder_cap','Bleed screw rubber cap',move(cyl(.0055,.008,'z',12),.008,.129,-.099),{mat:'rubber',cat:[pg,'656456-1'],ex:[0,0,-.09]})}});
+      {P('bleeder','Bleed screw',move(join(cyl(.0035,.022,'z',10),move(cyl(.005,.007,'z',6),0,0,-.007)),.008,.129,-.084),{mat:'brass',cat:[pg,'656455-3'],catNote:front?'One per wheel cylinder, as numbered in the Volvo service manual, figure 52-39.':undefined,ex:[0,0,-.06]});P('bleeder_cap','Bleed screw rubber cap',move(cyl(.0055,.008,'z',12),.008,.129,-.099),{mat:'rubber',cat:[pg,'656456-1'],ex:[0,0,-.09]})}});
   }
   const no=front?(s<0?'271098-6':'271099-4'):'271097-8';
   asm('/brakes.shoes.'+key,`Brake shoes, ${tag(key)}`,{virtual:1,rot:[0,0,rz]},()=>{
