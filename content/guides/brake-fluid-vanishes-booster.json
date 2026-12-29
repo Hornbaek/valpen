@@ -39,7 +39,7 @@
     },
     {
       "title": "Rule out an outside leak",
-      "text": "Check lines, hoses, wheel cylinders and every connection for fluid. If all are dry, suspect the booster on that circuit. In the reported truck the left reservoir was connected to the upper booster. Trace the line on yours to be certain.",
+      "text": "Check lines, hoses, wheel cylinders and every connection for fluid. If all are dry, suspect the booster on that circuit. The owner said the left reservoir fed the upper booster, but the factory manual bleeds the upper booster from the right reservoir. Trace the line on your truck to be certain.",
       "parts": {
         "focus": [
           "brakes.lines",
@@ -48,12 +48,13 @@
       },
       "sources": [
         "s1",
-        "s2"
+        "s2",
+        "m2"
       ]
     },
     {
       "title": "Remove the booster and look inside",
-      "text": "Take out the suspect booster and check its vacuum side. Brake fluid in there confirms the internal leak. An experienced owner calls the removal tedious, and the rebuild itself not difficult.",
+      "text": "Take out the suspect booster and check its vacuum side. Brake fluid in there confirms the internal leak. An experienced owner calls the removal tedious, and the rebuild itself not difficult. To remove it, block the reservoir vent hole for now, clean around the connections, disconnect and plug the lines, and undo the retaining nuts.",
       "parts": {
         "focus": [
           "brakes.booster.upper"
@@ -63,7 +64,8 @@
         ]
       },
       "sources": [
-        "s1"
+        "s1",
+        "m1"
       ]
     },
     {
@@ -105,7 +107,7 @@
     },
     {
       "title": "Refit, bleed and test",
-      "text": "Refit the booster and bleed the system, starting at the booster and then the wheel cylinders. Check for leaks and a firm pedal before driving. Reset the brake pressure warning valve if its light stays on.",
+      "text": "Refit the booster and bleed the system, starting at the booster and then the wheel cylinders. Check for leaks and a firm pedal before driving. Reset the brake pressure warning valve if its light stays on. See the guide on bleeding the brakes for the factory order.",
       "parts": {
         "focus": [
           "brakes.booster",
@@ -114,7 +116,8 @@
       },
       "sources": [
         "s1",
-        "s2"
+        "s2",
+        "m2"
       ]
     }
   ],
@@ -147,6 +150,26 @@
       "accessed": "2026-12-28",
       "supports": "The diaphragm pulls loose from the centre and exposes the retaining fork (TGB 11 booster fitted to a C202).",
       "date": "2010-02"
+    },
+    {
+      "id": "m1",
+      "title": "Volvo Service Manual, C3 series, Part 5 Brakes",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/section5brakes5.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Pages 54:4 and 52:13-14",
+      "supports": "Booster removal and fitting."
+    },
+    {
+      "id": "m2",
+      "title": "Volvo Service Manual, C3 series, Part 5 Brakes",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/section5brakes4.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Pages 52:11-14",
+      "supports": "Bleeding order and which reservoir feeds which booster."
     }
   ]
 }

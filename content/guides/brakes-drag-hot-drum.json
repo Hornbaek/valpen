@@ -42,7 +42,7 @@
     },
     {
       "title": "Turn each wheel by hand",
-      "text": "Lift the hot wheel and turn it. If it drags, back the shoe adjustment off slightly and try again. That was the fix on one truck. Expect more pedal travel until all the shoes are adjusted.",
+      "text": "Lift the hot wheel and turn it. If it drags, back the shoe adjustment off slightly and try again. That was the fix on one truck. Expect more pedal travel until all the shoes are adjusted. The factory method is to turn each adjuster clockwise until the drum can only just be turned, then slacken it until the drum turns freely. Do both adjusters on each wheel.",
       "parts": {
         "focus": [
           "axle.front.hub.left.drum",
@@ -50,7 +50,35 @@
         ]
       },
       "sources": [
-        "s1"
+        "s1",
+        "m1"
+      ],
+      "specs": [
+        {
+          "label": "Front adjuster spanner",
+          "value": "11/16 in",
+          "source": "m1"
+        }
+      ]
+    },
+    {
+      "title": "Check the pedal free travel",
+      "text": "With too little free travel, the piston seals can cover the return holes in the master cylinder and the shoes cannot go back. Adjust it at the pedal stop bolt and tighten the lock nut.",
+      "parts": {
+        "focus": [
+          "brakes.pedal",
+          "brakes.mastercylinder"
+        ]
+      },
+      "specs": [
+        {
+          "label": "Pedal free travel, at the footplate",
+          "value": "5–10 mm",
+          "source": "m2"
+        }
+      ],
+      "sources": [
+        "m2"
       ]
     },
     {
@@ -126,6 +154,26 @@
       "kind": "blog",
       "accessed": "2026-12-28",
       "supports": "Hoses deteriorate inside and act as a check valve; bleeding starts at the booster."
+    },
+    {
+      "id": "m1",
+      "title": "Volvo Service Manual, C3 series, Part 5 Brakes",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/section5brakes2.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Page 51:1",
+      "supports": "Brake shoe adjustment."
+    },
+    {
+      "id": "m2",
+      "title": "Volvo Service Manual, C3 series, Part 5 Brakes",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/section5brakes4.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Page 52:11",
+      "supports": "Pedal free travel, and why too little keeps the brakes on."
     }
   ]
 }

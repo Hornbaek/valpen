@@ -30,7 +30,7 @@
   "steps": [
     {
       "title": "Test what the transfer case is doing",
-      "text": "With the engine off, let any stored vacuum bleed away and jack up one front wheel. The front drive should now be engaged, so the wheel should not turn freely. If it does, the transfer case is not engaging.",
+      "text": "With the engine off, let any stored vacuum bleed away and jack up one front wheel. The front drive should now be engaged, so the wheel should not turn freely. If it does, the transfer case is not engaging. The manual confirms that front drive is engaged whenever the solenoid has no current or there is no vacuum.",
       "parts": {
         "focus": [
           "transfercase",
@@ -38,7 +38,8 @@
         ]
       },
       "sources": [
-        "s1"
+        "s1",
+        "m1"
       ]
     },
     {
@@ -55,14 +56,15 @@
     },
     {
       "title": "Check the solenoid valve and switches",
-      "text": "Listen for air at the vacuum valve ahead of the right rear door when you switch. With the engine running, one side of the valve should have battery voltage and the other 0 V. Voltage on both sides points to one of three switches: dashboard, transfer case or brake system.",
+      "text": "Listen for air at the vacuum valve ahead of the right rear door when you switch. The solenoid needs current to release the front drive. Its circuit runs through the dashboard switch, the low-gear contact on the transfer case and a pressure contact in the brake line, and any of them can cut it. With the engine running and front drive off, one side of the valve should have battery voltage and the other 0 V. Voltage on both sides points to one of those switches.",
       "parts": {
         "focus": [
           "vacuum.solenoid.frontdrive"
         ]
       },
       "sources": [
-        "s2"
+        "s2",
+        "m1"
       ]
     },
     {
@@ -95,15 +97,28 @@
       ]
     },
     {
-      "title": "If it never engages, check the pushrod nuts",
-      "text": "The nuts that let the diaphragm move the pushrod can work loose over the years. Adjusting them cured one truck at almost no cost. The thread does not give the setting.",
+      "title": "If it never engages, check the pull rod and stop bolt",
+      "text": "The nuts that let the diaphragm move the rod can work loose over the years, and adjusting them cured one truck. The factory setting: with the diaphragm off and the front drive fully in mesh, set the nut on the rod to the clearance below. After refitting, screw the bolt in the cover to the bottom, then back it out by the amount below and lock it.",
       "parts": {
         "focus": [
           "transfercase.actuator.front.pushrod"
         ]
       },
       "sources": [
-        "s1"
+        "s1",
+        "m1"
+      ],
+      "specs": [
+        {
+          "label": "Pull rod clearance",
+          "value": "0.1 mm",
+          "source": "m1"
+        },
+        {
+          "label": "Cover bolt, backed out from the bottom",
+          "value": "5.3 turns (8 mm)",
+          "source": "m1"
+        }
       ]
     }
   ],
@@ -144,6 +159,16 @@
       "kind": "blog",
       "accessed": "2026-12-28",
       "supports": "Part number and that it fits TGB 11, 13 and 20."
+    },
+    {
+      "id": "m1",
+      "title": "Volvo Service Manual, C3 series, Part 4 Power Transmission",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/section4transmission3.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Pages 43:4-9",
+      "supports": "How the front drive works, wiring, diaphragm replacement and adjustment."
     }
   ]
 }

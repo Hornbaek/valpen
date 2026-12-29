@@ -32,7 +32,7 @@
     },
     {
       "title": "Check the handbrake and pedal switches",
-      "text": "The handbrake switch lights the same lamp. So does the pedal travel switch, which is reset by pulling its pin.",
+      "text": "The handbrake switch lights the same lamp. So does the pedal travel switch. The factory manual resets it by pushing its pin back to the rest position.",
       "parts": {
         "focus": [
           "brakes.pedal"
@@ -40,7 +40,8 @@
       },
       "sources": [
         "s1",
-        "s3"
+        "s3",
+        "m1"
       ]
     },
     {
@@ -59,7 +60,7 @@
     },
     {
       "title": "Reset it",
-      "text": "Pull the cable off, unscrew the plastic switch, screw it back in and reconnect the cable. The owner who tried this reported that the light went out. Before the next bleed, take out the switch on the chassis first, as the Tatanka guide advises.",
+      "text": "Once the fault is fixed, pull the cable off and unscrew the switch, so the valve can return to its normal position. Screw it back in carefully and reconnect the cable. An owner who did this reported that the light went out. The factory manual also takes this switch out before bleeding and refits it afterwards.",
       "parts": {
         "focus": [
           "brakes.warningvalve.switch"
@@ -71,7 +72,27 @@
       "sources": [
         "s1",
         "s2",
-        "s3"
+        "s3",
+        "m1"
+      ],
+      "specs": [
+        {
+          "label": "Warning valve switch torque",
+          "value": "about 15 Nm",
+          "source": "m1"
+        }
+      ]
+    },
+    {
+      "title": "Test the lamp",
+      "text": "With the ignition on, the lamp should light only when the handbrake is applied.",
+      "parts": {
+        "focus": [
+          "brakes.handbrake"
+        ]
+      },
+      "sources": [
+        "m1"
       ]
     }
   ],
@@ -103,6 +124,16 @@
       "accessed": "2026-12-28",
       "supports": "The three switches that light the lamp, the pedal pin and the 17 mm switch.",
       "date": "2006-03-26"
+    },
+    {
+      "id": "m1",
+      "title": "Volvo Service Manual, C3 series, Part 5 Brakes",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/section5brakes4.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Pages 52:12-14",
+      "supports": "Resetting the valve and the pedal switch, tightening torque."
     }
   ]
 }

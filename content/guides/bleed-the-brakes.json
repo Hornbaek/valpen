@@ -1,0 +1,143 @@
+{
+  "id": "bleed-the-brakes",
+  "title": "Bleed the brakes in the factory order",
+  "summary": "The C3 series has two circuits, each with its own booster. The order matters: do the right-hand reservoir's circuit first, starting at the booster, then the left.",
+  "versions": [
+    "c303-tgb11",
+    "c304-tgb13",
+    "c306-tgb20"
+  ],
+  "system": "brakes",
+  "symptoms": [
+    "Spongy brake pedal",
+    "Brake system has been opened",
+    "Reservoir has run low"
+  ],
+  "difficulty": 3,
+  "safety": "Brakes are safety critical. Do not drive on the road until the pedal is firm and nothing leaks. Brake fluid damages paint, and must not touch the linings.",
+  "status": "sourced",
+  "tools": [
+    "7/16 in ring spanner",
+    "Bleed spanner",
+    "Clear hose and glass bottle",
+    "Torque wrench",
+    "A helper"
+  ],
+  "supplies": [
+    {
+      "name": "Brake fluid, SAE J1703 or DOT 3"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Prepare",
+      "text": "Press the pedal several times to use up the vacuum in the boosters. Check that the pedal returns fully. Clean the reservoir caps and their vent holes, and fill both reservoirs.",
+      "parts": {
+        "focus": [
+          "brakes.reservoir",
+          "brakes.pedal"
+        ]
+      },
+      "sources": [
+        "m1"
+      ]
+    },
+    {
+      "title": "Take out the warning valve switch",
+      "text": "Unplug and unscrew the switch on the pressure warning valve. Otherwise the pressure difference during bleeding can trip the valve.",
+      "parts": {
+        "focus": [
+          "brakes.warningvalve.switch"
+        ],
+        "remove": [
+          "brakes.warningvalve.switch"
+        ]
+      },
+      "sources": [
+        "m1",
+        "s1"
+      ]
+    },
+    {
+      "title": "Bleed the first booster",
+      "text": "Start with the circuit on the right-hand reservoir, at the nipple on the upper booster. Put a hose on the nipple with its end under fluid in the bottle. Open the nipple half a turn at most. Your helper presses the pedal slowly to the floor, waits a moment and releases it quickly. Repeat until no bubbles come, then close the nipple with the pedal down.",
+      "warning": "Keep the reservoir topped up, or air gets in again. Never reuse fluid that has been bled out.",
+      "parts": {
+        "focus": [
+          "brakes.booster.upper"
+        ]
+      },
+      "sources": [
+        "m1"
+      ]
+    },
+    {
+      "title": "Bleed that circuit's wheel cylinders",
+      "text": "Do the same at the three wheel cylinders on this circuit, which are one at each front wheel and one rear wheel. The manual's drawing numbers them 2, 3 and 4.",
+      "parts": {
+        "focus": [
+          "brakes.wheelcylinder"
+        ]
+      },
+      "sources": [
+        "m1",
+        "s1"
+      ]
+    },
+    {
+      "title": "Bleed the other circuit",
+      "text": "Move to the left-hand reservoir. Bleed the other booster first, then the remaining cylinder at each front wheel and the other rear wheel, numbered 5 to 8 in the drawing.",
+      "parts": {
+        "focus": [
+          "brakes.booster",
+          "brakes.wheelcylinder"
+        ]
+      },
+      "sources": [
+        "m1",
+        "s1"
+      ]
+    },
+    {
+      "title": "Refit the switch and test",
+      "text": "Refill both reservoirs, screw the switch back in carefully and reconnect it. With the ignition on, the lamp should light only with the handbrake applied. If the pedal is still spongy, bleed again.",
+      "parts": {
+        "focus": [
+          "brakes.warningvalve.switch",
+          "brakes.reservoir"
+        ]
+      },
+      "specs": [
+        {
+          "label": "Warning valve switch torque",
+          "value": "about 15 Nm",
+          "source": "m1"
+        }
+      ],
+      "sources": [
+        "m1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "m1",
+      "title": "Volvo Service Manual, C3 series, Part 5 Brakes",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/section5brakes4.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-28",
+      "reference": "Pages 52:12-14, figure 52-39",
+      "supports": "The full bleeding procedure and order. Shown for a two-axle truck."
+    },
+    {
+      "id": "s1",
+      "title": "Guide to brake refurbishment",
+      "author": "Tatanka",
+      "url": "https://www.tatanka.nu/en/page/guide-brakes",
+      "kind": "blog",
+      "accessed": "2026-12-28",
+      "supports": "Circuit layout, starting at the booster, removing the switch before bleeding."
+    }
+  ]
+}
