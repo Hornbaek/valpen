@@ -12,7 +12,7 @@ export function h(sel, ...rest) {
     }
     kids = rest.slice(1);
   }
-  el.append(...kids.flat(Infinity).filter(k => k != null && k !== false));
+  el.append(...kids.flat(Infinity).filter(k => k != null && k !== false && k !== 0));
   return el;
 }
 export const safeUrl = u => /^https?:\/\//.test(u ?? '') ? u : null;

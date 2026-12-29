@@ -26,8 +26,8 @@ export async function createViewer(stage, base, { onProgress, onPick }) {
   const frameBox = (box, dir, now) => {
     if (box.isEmpty()) return;
     const s = box.getBoundingSphere(new T.Sphere()), t = Math.tan(cam.fov * Math.PI / 360);
-    const dist = Math.max(s.radius, .06) * 1.25 / Math.sin(Math.atan(t * Math.min(1, cam.aspect)));
-    dir = (dir ?? cam.position.clone().sub(ctl.target)).normalize(); if (dir.y < .12) dir.setY(.12).normalize();
+    const dist = Math.max(s.radius, .14) * 1.25 / Math.sin(Math.atan(t * Math.min(1, cam.aspect)));
+    dir = (dir ?? cam.position.clone().sub(ctl.target)).normalize(); if (dir.y < -.5) dir.setY(-.5).normalize();
     const to = { p: s.center.clone().addScaledVector(dir, dist), t: s.center.clone() };
     if (now || still) { cam.position.copy(to.p); ctl.target.copy(to.t); } else fly = { p0: cam.position.clone(), t0: ctl.target.clone(), ...to, k: 0 };
     wake();
@@ -60,7 +60,14 @@ export async function createViewer(stage, base, { onProgress, onPick }) {
   return {
     model,
     setState(s) { model.setState(s); wake(); },
-    focus(sel) { frameBox(model.box(sel?.length ? sel : null), sel?.length ? null : ANGLE()); },
+    focus(sel) {
+      if (!sel?.length) return frameBox(model.box(), ANGLE());
+      // Look at a part from the side it comes off, which is where you would work on it.
+      const off = sel.length === 1 && model.parts.get(sel[0])?.explode, dir = cam.position.clone().sub(ctl.target).normalize();
+      if (Array.isArray(off) && Math.hypot(...off)) dir.multiplyScalar(.7).add(new T.Vector3(...off).normalize()); else dir.y = Math.max(dir.y, .12);
+      if (dir.lengthSq() < .01) dir.copy(ANGLE());
+      frameBox(model.box(sel), dir);
+    },
     destroy() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); ctl.dispose(); pm.dispose(); R.dispose(); el.remove(); },
   };
 }

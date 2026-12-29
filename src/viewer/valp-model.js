@@ -7,11 +7,21 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 const under = (id, sel) => id === sel || (id.startsWith(sel) && id[sel.length] === '.');
 const MARK = new T.Color('#f0e23c'), GHOST = .18;
 
+// Cloudflare does not compress .glb files, so the build ships gzipped copies (vite.config.js) and we unpack them here.
+async function fetchModel(base, onProgress) {
+  const zipped = import.meta.env?.PROD, res = await fetch(`${base}/model.${zipped ? 'glbz' : 'glb'}`);
+  if (!res.ok || res.headers.get('content-type')?.includes('html')) throw new Error('model not found');
+  const total = +res.headers.get('content-length'); let loaded = 0;
+  const count = new TransformStream({ transform(chunk, c) { loaded += chunk.length; onProgress?.(loaded, total); c.enqueue(chunk); } });
+  const body = res.body.pipeThrough(count);
+  return new Response(zipped ? body.pipeThrough(new DecompressionStream('gzip')) : body).arrayBuffer();
+}
+
 export async function load(base, { onProgress } = {}) {
   const res = await fetch(`${base}/parts.json`);
   if (!res.ok || !res.headers.get('content-type')?.includes('json')) throw new Error('parts.json not found');
   const raw = await res.json(), list = Array.isArray(raw) ? raw : raw.parts;
-  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${base}/model.glb`, e => onProgress?.(e.loaded, e.total));
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await fetchModel(base, onProgress), '');
   return new ValpModel(gltf.scene, list, raw);
 }
 
