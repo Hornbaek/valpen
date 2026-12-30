@@ -1,5 +1,5 @@
 import {axle,bogie} from './axle.mjs';import {engine,cooling,exhaust,fuel} from './engine.mjs';import {clutch,gearbox,transfer,propshaft} from './driveline.mjs';import {frame,steering,brakes,vacuum,electrical} from './chassis.mjs';import {body,loadbed} from './body.mjs';import {S} from './sources.mjs';
-const X=1.10,Y=.90,TX=-.20,OUT=-.225;
+const X=1.10,Y=.90,TX=.232,OUT=-.225;
 // leaf part numbers, catalogue pages 72-405 and 73-415; an empty entry is listed without a number
 const LEAF7=['214274-3','214275-0','214277-6','214281-8','214284-2','',''],LEAF8=['214274-3','214276-8','214278-4','214280-0','214283-4','','',''],LEAFR=LEAF8;
 // axle: p = catalogue page, no = axle number, casing number; sr and sl = drive shafts
@@ -14,14 +14,12 @@ const common=(rears,end,o={})=>{
  axle('front','Front axle',1.15,true,{...g,...g.front,leaves:six?LEAF8:LEAF7,no:six?'257552-0':'257551-2',lpg:'72-405'});
  if(!six)axle('rear','Rear axle',rears[0],false,{...g,...g.rear,leaves:LEAFR,no:'257552-0',lpg:'73-415'});
  else{rears.forEach((r,i)=>axle(i?'rear_2':'rear',i?'Rear axle, second':'Rear axle, first',r,false,{...g,...(i?g.rear_2:g.rear),six:true}));bogie((rears[0]+rears[1])/2,o.c306)}
- engine(X,Y);cooling(1.80);clutch(X-.343,Y);gearbox(X-.343-.135,Y,rears.length>1);transfer(TX,Y);
- const gy=Y,go=X-.343-.135-.29-.072-.0245;
+ engine(X,Y);cooling(1.80);clutch(X-.343,Y);gearbox(X-.343-.135,Y,o.c306);transfer(TX,Y,o.c306); // the transfer case is bolted to the back of the gearbox
  const q=k=>({pg:o.ps.pg,no:o.ps[k][0],bellows:o.ps[k][1],yoke:o.ps[k][2]});
- propshaft('front','Propeller shaft, front axle',[TX+.1245,Y+OUT,0],[1.15-.241,.575,0],q('front'));
- propshaft('rear',rears.length>1?'Propeller shaft, rear axle 1':'Propeller shaft, rear axle',[rears[0]+.241,.575,0],[TX-.1245,Y+OUT,0],q('rear'));
+ propshaft('front','Propeller shaft, front axle',[TX+.1995,Y+OUT,0],[1.15-.241,.575,0],q('front'));
+ propshaft('rear',rears.length>1?'Propeller shaft, rear axle 1':'Propeller shaft, rear axle',[rears[0]+.241,.575,0],[TX-.1595,Y+OUT,0],q('rear'));
  if(rears.length>1)propshaft('rear_2','Propeller shaft, rear axle 2',[rears[1]+.241,.575,0],[rears[0]-.221,.775,.045],q('rear_2'));
- propshaft('centre','Propeller shaft, gearbox to transfer case',[TX+.1245,Y,0],[go,Y,0],{explode:[0,-.4,0]});
- exhaust(X,rf);fuel();steering();brakes(rears,TX,Y+OUT);vacuum(rears);electrical();
+ exhaust(X,o.c306);fuel(o.c306);steering();brakes(rears,TX,Y+OUT);vacuum(rears,TX,Y);electrical([[TX-.02,.945,-.24],[TX-.12,.90,-.03],[TX-.106,Y+OUT+.05,.10],[TX-.106,Y+OUT+.032,.075]]);
 };
 export const versions={
  'c303-tgb11':{name:'Volvo C303, Tgb 11',facts:{wheelbase:{value:'2300 mm',source:S.sheet},track:{value:'1540 mm',source:S.sheet},groundClearance:{value:'380 mm',source:S.sheet},length:{value:'4350 mm',source:S.wiki},width:{value:'1930 mm',source:S.wiki},height:{value:'2170 mm',source:S.wiki},tyres:{value:'280/85R16',source:S.sheet}},
@@ -29,5 +27,5 @@ export const versions={
  'c304-tgb13':{name:'Volvo C304, Tgb 13',facts:{wheelbase:{value:'2300 mm + 1000 mm',source:S.six},length:{value:'5350 mm',source:S.six},width:{value:'1930 mm',source:S.six},height:{value:'2170 mm',source:S.six}},
   build(){common([-1.15,-2.15],-2.99,{gear:G34,cross:[1.95,-.50,-1.65,-2.92],frameNo:'1560405-1',rearCross:'1565350-4',ps:{pg:'45-289',front:['262257-9','232352-5','232401-0'],rear:['262254-6','232352-5','232401-0'],rear_2:['262255-3','232398-8','232349-1']}});body({end:-2.99,rears:[-1.15,-2.15]})}},
  'c306-tgb20':{name:'Volvo C306, Tgb 20',facts:{wheelbase:{value:'2700 mm + 1000 mm',source:S.six},length:{value:'6050 mm',source:S.six},width:{value:'2140 mm',source:S.six},height:{value:'2800 mm',source:S.six}},
-  build(){common([-1.55,-2.55],-3.83,{gear:G37,c306:true,cross:[1.95,-.70,-2.05,-3.76],frameNo:'1566004-6',ps:{pg:'45-291',front:['262262-9','232352-5','232401-0'],rear:['262263-7','232353-3','232401-0'],rear_2:['262255-3','232398-8','232349-1']}});body({end:.30,rears:[-1.55,-2.55],cab:true});loadbed({front:.20,end:-3.90,rears:[-1.55,-2.55],w:1.07,floorY:1.11,top:2.80})}}
+  build(){common([-1.55,-2.55],-3.83,{gear:G37,c306:true,cross:[1.95,-.70,-2.05,-3.76],frameNo:'1566004-6',ps:{pg:'45-291',front:['262262-9','232352-5','232401-0'],rear:['262263-7','232353-3','232401-0'],rear_2:['262255-3','232398-8','232349-1']}});body({end:.30,rears:[-1.55,-2.55],cab:true,c306:true});loadbed({front:.20,end:-3.90,rears:[-1.55,-2.55],w:1.07,floorY:1.11,top:2.80})}}
 };
