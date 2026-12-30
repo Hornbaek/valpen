@@ -1,7 +1,7 @@
 {
   "id": "bleed-the-brakes",
   "title": "Bleed the brakes in the factory order",
-  "summary": "The C3 series has two circuits, each with its own booster. The order matters: do the right-hand reservoir's circuit first, starting at the booster, then the left.",
+  "summary": "The C3 series has two circuits, each with its own reservoir and booster. Finish one circuit before you start the other, and begin each at its booster.",
   "versions": [
     "c303-tgb11",
     "c304-tgb13",
@@ -60,41 +60,51 @@
     },
     {
       "title": "Bleed the first booster",
-      "text": "Start with the circuit on the right-hand reservoir, at the nipple on the upper booster. Put a hose on the nipple with its end under fluid in the bottle. Open the nipple half a turn at most. Your helper presses the pedal slowly to the floor, waits a moment and releases it quickly. Repeat until no bubbles come, then close the nipple with the pedal down.",
-      "warning": "Keep the reservoir topped up, or air gets in again. Never reuse fluid that has been bled out.",
+      "text": "Start at the nipple on the upper booster, point 1 in the manual's drawing. Put a hose on the nipple with its end under fluid in the bottle. Open the nipple half a turn at most. Your helper presses the pedal slowly to the floor, waits a moment and releases it quickly. Repeat until no bubbles come, then close the nipple with the pedal down.",
+      "warning": "Keep both reservoirs topped up and watch which level falls. The circuit layout, the Tatanka guide and one owner put this circuit on the left reservoir, but one passage in the factory manual says the right. If a reservoir runs low, air gets in. Never reuse fluid that has been bled out.",
       "parts": {
         "focus": [
-          "brakes.booster.upper"
-        ]
-      },
-      "sources": [
-        "m1"
-      ]
-    },
-    {
-      "title": "Bleed that circuit's wheel cylinders",
-      "text": "Do the same at the three wheel cylinders on this circuit, which are one at each front wheel and one rear wheel. The manual's drawing numbers them 2, 3 and 4.",
-      "parts": {
-        "focus": [
-          "brakes.wheelcylinder"
+          "brakes.booster.upper",
+          "brakes.reservoir"
         ]
       },
       "sources": [
         "m1",
+        "m2",
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "Bleed that circuit's wheel cylinders",
+      "text": "Do the same at points 2, 3 and 4, in this order: the rear cylinder of the right front wheel, the rear cylinder of the left front wheel, then the left rear wheel.",
+      "parts": {
+        "focus": [
+          "brakes.wheelcylinder.front_right.rear",
+          "brakes.wheelcylinder.front_left.rear",
+          "brakes.wheelcylinder.rear_left"
+        ]
+      },
+      "sources": [
+        "m1",
+        "m2",
         "s1"
       ]
     },
     {
       "title": "Bleed the other circuit",
-      "text": "Move to the left-hand reservoir. Bleed the other booster first, then the remaining cylinder at each front wheel and the other rear wheel, numbered 5 to 8 in the drawing.",
+      "text": "Bleed the other booster, point 5. Then do points 6, 7 and 8: the front cylinder of the right front wheel, the front cylinder of the left front wheel, then the right rear wheel. The manual's drawing shows a two-axle truck. On a three-axle C306, find out which circuit the extra wheels are on before you start.",
       "parts": {
         "focus": [
-          "brakes.booster",
-          "brakes.wheelcylinder"
+          "brakes.booster.lower",
+          "brakes.wheelcylinder.front_right.front",
+          "brakes.wheelcylinder.front_left.front",
+          "brakes.wheelcylinder.rear_right"
         ]
       },
       "sources": [
         "m1",
+        "m2",
         "s1"
       ]
     },
@@ -128,7 +138,7 @@
       "kind": "manual",
       "accessed": "2026-12-28",
       "reference": "Pages 52:12-14, figure 52-39",
-      "supports": "The full bleeding procedure and order. Shown for a two-axle truck."
+      "supports": "The bleeding procedure and the numbered order. Shown for a two-axle truck. Its text on bleeding with an apparatus names the right reservoir for points 1 to 4, which conflicts with its own circuit layout."
     },
     {
       "id": "s1",
@@ -138,6 +148,26 @@
       "kind": "blog",
       "accessed": "2026-12-28",
       "supports": "Circuit layout, starting at the booster, removing the switch before bleeding."
+    },
+    {
+      "id": "m2",
+      "title": "Volvo Service Manual, C3 series, Part 5 Brakes",
+      "author": "Volvo",
+      "url": "https://www.c303.de/c303-pdf/service/section5brakes2.pdf",
+      "kind": "manual",
+      "accessed": "2026-12-30",
+      "reference": "Page 52:1, figure 52-1",
+      "supports": "Which wheels each circuit serves."
+    },
+    {
+      "id": "s2",
+      "title": "Where does my brake fluid go?",
+      "author": "Marcus, The Portal Hub",
+      "url": "https://real4x4forums.com/PinzgauerBBS/viewtopic.php?p=92254",
+      "kind": "forum",
+      "date": "2021-12",
+      "accessed": "2026-12-28",
+      "supports": "On the owner's truck the left reservoir feeds the upper booster."
     }
   ]
 }

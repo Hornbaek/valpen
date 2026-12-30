@@ -39,7 +39,7 @@
     },
     {
       "title": "Rule out an outside leak",
-      "text": "Check lines, hoses, wheel cylinders and every connection for fluid. If all are dry, suspect the booster on that circuit. The owner said the left reservoir fed the upper booster, but the factory manual bleeds the upper booster from the right reservoir. Trace the line on your truck to be certain.",
+      "text": "Check lines, hoses, wheel cylinders and every connection for fluid. If all are dry, suspect the booster on that circuit. On the owner's truck the left reservoir fed the upper booster, which fits the factory circuit layout. One passage in the manual says the opposite, so trace the line on your truck to be certain.",
       "parts": {
         "focus": [
           "brakes.lines",
