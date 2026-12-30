@@ -70,10 +70,11 @@
     },
     {
       "title": "Check the hot start valve",
-      "text": "The factory fitted a valve for this problem. At idle it vents fumes from the float chambers to the outside, so they do not make the mixture too rich to start. Check its hoses. With the throttle at idle, its control should rest against the carburettor lever with the valve piston fully up.",
+      "text": "The factory fitted a valve for this problem. At idle it vents fumes from the float chambers to the outside, so they do not make the mixture too rich to start. Check its hoses. With the throttle at idle, its control should rest against the carburettor lever with the valve piston fully up. The valve itself is not in the 3D model yet, so the model shows the rear carburettor lever and air cleaner it connects to.",
       "parts": {
         "focus": [
-          "engine.carburettor.hotstartvalve"
+          "engine.carburettor.rear.lever",
+          "engine.air_cleaner.housing"
         ]
       },
       "sources": [
