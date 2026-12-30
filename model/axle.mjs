@@ -1,6 +1,7 @@
 import {asm,P,F,FC,FL,box,cyl,cone,ball,lathe,ring,torus,ext,circ,rrect,pipe,spring,gear,bearing,join,move,row,T} from './lib.mjs';
 import {S} from './sources.mjs';
 const PI=Math.PI,HY=.445,AY=.575,OFF=AY-HY; // hub height, axle centre height
+const PCR=.112; // wheel stud circle radius, by eye
 const TRK='Track 1540 mm and tyre size 280/85R16 from '+S.sheet;
 
 /* wheel: local frame at the hub centre, +Z outward */
@@ -10,164 +11,265 @@ export const wheel=(id='wheel',o={})=>asm(id,o.name||'Wheel',{system:'wheels',at
     ...Array.from({length:34},(_,i)=>[1,-1].map(s=>{const g=box(.034,.022,.105);g.rotateY(s*.42);g.translate(0,R-.0125,s*.062);g.rotateZ((i+(s>0?0:.5))/34*2*PI);return g})).flat()),{mat:'tyre',basis:'sourced',source:TRK,note:'Tread pattern is illustrative.',ex:[0,0,.12]});
   P('tube','Inner tube',torus(.315,.066,'z',48,12),{mat:'rubber',ex:[0,0,.3]});
   P('valve','Tyre valve',pipe([[.19,0,.02],[.178,0,.05],[.165,0,.085]],.004),{mat:'brass',ex:[0,0,.05]});
-  P('rim','Wheel rim 16 inch',join(lathe([[.203,-.105],[.223,-.105],[.223,-.098],[.206,-.094],[.200,-.06],[.176,-.035],[.176,.035],[.200,.06],[.206,.094],[.223,.098],[.223,.105],[.203,.105],[.196,.062],[.171,.037],[.171,-.037],[.196,-.062],[.203,-.105]],'z',56),
-    (()=>{const g=ext(circ(.173,48),.007,[circ(.062,28),...Array.from({length:5},(_,i)=>circ(.0105,12,.1025*Math.cos(i*.4*PI),.1025*Math.sin(i*.4*PI))),...Array.from({length:10},(_,i)=>circ(.0135,14,.142*Math.cos((i+.5)*.2*PI),.142*Math.sin((i+.5)*.2*PI)))]);return move(g,0,0,.012)})()),{mat:'rim',basis:'derived',source:'16 inch diameter from the tyre size. Disc, stud count and pitch circle are modelled by eye.'});
-  if(!o.spare)for(let i=0;i<5;i++)F('wheel to hub',16,30,[.1025*Math.cos(i*.4*PI),.1025*Math.sin(i*.4*PI),.0155],[0,0,1],{type:'nut',washer:false,ex:.18});
+  P('rim','Wheel rim 16 x 7.5 inch',join(lathe([[.203,-.105],[.223,-.105],[.223,-.098],[.206,-.094],[.200,-.06],[.176,-.035],[.176,.035],[.200,.06],[.206,.094],[.223,.098],[.223,.105],[.203,.105],[.196,.062],[.171,.037],[.171,-.037],[.196,-.062],[.203,-.105]],'z',56),
+    (()=>{const g=ext(circ(.173,48),.007,[circ(.062,28),...Array.from({length:8},(_,i)=>circ(.0095,12,PCR*Math.cos(i*PI/4),PCR*Math.sin(i*PI/4))),...Array.from({length:8},(_,i)=>circ(.0135,14,.148*Math.cos((i+.5)*PI/4),.148*Math.sin((i+.5)*PI/4)))]);return move(g,0,0,.012)})()),{mat:'rim',cat:['77-419','1560534-8'],catNote:'16 x 7.5 inch and eight studs come from the catalogue.'});
+  if(!o.spare)for(let i=0;i<8;i++)F('wheel to hub',14,30,[PCR*Math.cos(i*PI/4),PCR*Math.sin(i*PI/4),.0155],[0,0,1],{type:'nut',washer:false,ex:.18,cat:['77-419','944198-1']});
 });
 
-/* drum brake: local frame at the hub centre, +Z outward; the drum opens inward */
-const brake=key=>{
-  P('backplate','Brake back plate',(()=>{const g=ext(circ(.166,48),.004,[circ(.052,28),circ(.012,12,.0,.118),circ(.012,12,0,-.118)]);return join(move(g,0,0,-.075),lathe([[.166,-.077],[.169,-.077],[.169,-.062],[.166,-.062],[.166,-.077]],'z',48))})(),{mat:'under'},()=>
-    FC('brake back plate',6,.066,10,28,[0,0,-.0775],'z',-1,{a0:.3}));
-  for(const [k,s] of[['upper',1],['lower',-1]]){
-    asm('/brakes.wheelcylinder.'+key+'.'+k,`Wheel cylinder, ${key.replace('_',' ')}, ${k}`,{basis:'derived',source:'Two cylinders per wheel from '+S.sheet+' Shape is modelled by eye.',explode:[0,s*.13,-.02]},()=>{
-      P('body','Wheel cylinder body',join(move(ring(.0165,.0112,.052,'x',24),0,s*.118,-.052),move(box(.03,.026,.014),0,s*.118,-.068)),{mat:'cast'},()=>FL('wheel cylinder',[[-.022,s*.118,-.077],[.022,s*.118,-.077]],6,16,[0,0,-1]));
-      for(const [n,d] of[['front',1],['rear',-1]]){P('piston_'+n,`Piston, ${n}`,move(join(cyl(.0109,.016,'x',20),move(box(.012,.007,.005),d*.013,0,0)),d*.021,s*.118,-.052),{mat:'alloy',ex:[d*.06,0,0]});
-        P('cup_'+n,`Piston cup seal, ${n}`,move(ring(.0111,.004,.005,'x',20),d*.0095,s*.118,-.052),{mat:'rubber',ex:[d*.035,0,0]});
-        P('boot_'+n,`Dust boot, ${n}`,move(lathe([[.007,-.004],[.0175,-.006],[.0185,.001],[.012,.005],[.007,.005],[.007,-.004]],'x',20),d*.0285,s*.118,-.052),{mat:'rubber',ex:[d*.085,0,0]})}
-      P('spring','Piston spring',move(spring(.007,.0008,.013,4,'x'),0,s*.118,-.052),{mat:'spring',ex:[0,s*.03,0]});
-      P('bleeder','Bleed screw',move(join(cyl(.0035,.022,'z',10),move(cyl(.005,.007,'z',6),0,0,-.007)),.008,s*.129,-.084),{mat:'brass',ex:[0,0,-.06]})});
+
+const tag=k=>k.replace('_',' ');
+/* drum brake: local frame at the hub centre, +Z outward; the drum opens inward.
+   Front wheels: two single-piston cylinders, two leading shoes. Rear wheels: one double-ended cylinder. */
+const brake=(key,front,s)=>{const pg=front?'51-345':'51-347';
+  P('backplate','Brake back plate',(()=>{const g=ext(circ(.166,48),.004,[circ(.052,28),circ(.012,12,.0,.118),circ(.012,12,0,-.118)]);return join(move(g,0,0,-.075),lathe([[.166,-.077],[.169,-.077],[.169,-.062],[.166,-.062],[.166,-.077]],'z',48))})(),{mat:'under',cat:[pg,s<0?(front?'1560832-6':'1560841-7'):(front?'1560833-4':'1560842-5')]},()=>
+    FC('brake back plate to bearing housing',6,.066,10,28,[0,0,-.0725],'z',1,{type:'cap',a0:.3,cat:[front?'46-323':'46-327',{bolt:'1523025-3',washer:'940097-9'}]}));
+  const rz=front?-s*PI/2:0; // front wheels: cylinders sit at the front and rear of the wheel, as owners describe the two circuits
+  for(const [k,q] of front?[['front',1],['rear',-1]]:[['main',1]]){const no=front?(s<0?'638310-3':'638311-1'):(s<0?'1566762-9':'1566763-7');
+    asm('/brakes.wheelcylinder.'+key+'.'+k,front?`Wheel cylinder, ${tag(key)}, ${k}`:`Wheel cylinder, ${tag(key)}`,{rot:[0,0,rz+(q<0?PI:0)],basis:'derived',source:`Volvo C3-series parts catalogue page ${pg}. ${front?'Two single-piston cylinders on each front wheel.':'One cylinder with two pistons on each rear wheel.'} Shape is modelled by eye.`,explode:[0,.13,-.02]},()=>{
+      P('body','Wheel cylinder body',join(move(front?lathe([[0,-.026],[.0165,-.026],[.0165,.026],[.0112,.026],[.0112,-.02],[0,-.02]],'x',24):ring(.0165,.0112,.052,'x',24),0,.118,-.052),move(box(.03,.026,.014),0,.118,-.068)),{mat:'cast',cat:[pg,no]},()=>front?FL('wheel cylinder',[[-.022,.118,-.077],[.022,.118,-.077]],6,16,[0,0,-1],{cat:[pg,{bolt:'955654-9',washer:'955921-2'}]}):FL('wheel cylinder',[[-.022,.118,-.077],[.022,.118,-.077]],8,0,[0,0,-1],{type:'nut',cat:[pg,{nut:'955847-9',washer:'1561057-9'}]}));
+      if(front)P('gasket','Wheel cylinder gasket',move(ring(.011,.007,.0012,'z',18),0,.118,-.0795),{mat:'gasket',cat:[pg,'1560836-7'],ex:[0,0,-.03]});
+      for(const [n,d] of front?[['1',1]]:[['front',s],['rear',-s]]){const nm=front?'':', '+n,kit=front?'272597-6':'272598-4';P('piston_'+n,'Piston'+nm,move(join(cyl(.0109,.016,'x',20),move(box(.012,.007,.005),d*.013,0,0)),d*.021,.118,-.052),{mat:'alloy',ex:[d*.06,0,0]});
+        P('cup_'+n,'Piston cup seal'+nm,move(ring(.0111,.004,.005,'x',20),d*.0095,.118,-.052),{mat:'rubber',cat:[pg,kit],catNote:'This number is the repair kit.',ex:[d*.035,0,0]});
+        P('boot_'+n,'Dust boot'+nm,move(lathe([[.007,-.004],[.0175,-.006],[.0185,.001],[.012,.005],[.007,.005],[.007,-.004]],'x',20),d*.0285,.118,-.052),{mat:'rubber',cat:[pg,kit],catNote:'This number is the repair kit.',ex:[d*.085,0,0]})}
+      {P('bleeder','Bleed screw',move(join(cyl(.0035,.022,'z',10),move(cyl(.005,.007,'z',6),0,0,-.007)),.008,.129,-.084),{mat:'brass',cat:[pg,'656455-3'],catNote:front?'One per wheel cylinder, as numbered in the Volvo service manual, figure 52-39.':undefined,ex:[0,0,-.06]});P('bleeder_cap','Bleed screw rubber cap',move(cyl(.0055,.008,'z',12),.008,.129,-.099),{mat:'rubber',cat:[pg,'656456-1'],ex:[0,0,-.09]})}});
   }
-  for(const [k,s] of[['front',1],['rear',-1]]){const arc=(r0,r1,a)=>{const p=[];for(let i=0;i<=16;i++){const t=-a+2*a*i/16;p.push([s*r1*Math.cos(t),r1*Math.sin(t)])}for(let i=16;i>=0;i--){const t=-a+2*a*i/16;p.push([s*r0*Math.cos(t),r0*Math.sin(t)])}return p};
-    asm('/brakes.shoes.'+key+'.'+k,`Brake shoe, ${key.replace('_',' ')}, ${k}`,{explode:[s*.14,0,.03]},()=>{
-      P('shoe','Brake shoe',join(move(ext(arc(.147,.150,1.02),.05),0,0,-.04),move(ext(arc(.118,.147,1.13),.004),0,0,-.046)),{mat:'under'});
-      P('lining','Brake lining',move(ext(arc(.150,.1555,.94),.048),0,0,-.04),{mat:'lining',ex:[s*.05,0,0]},()=>{for(const z of[-.054,-.026])for(let i=0;i<5;i++){const t=-.75+i*.375;F('brake lining',4,8,[s*.1535*Math.cos(t),.1535*Math.sin(t),z],[s*Math.cos(t),Math.sin(t),0],{type:'rivet',mat:'brass',ex:.03})}});
-      P('hold_down','Shoe hold-down spring and pin',join(move(spring(.006,.0009,.014,4,'z'),s*.13,0,-.036),move(cyl(.0018,.05,'z',8),s*.13,0,-.054),move(cyl(.0085,.002,'z',14),s*.13,0,-.028)),{mat:'spring',ex:[0,0,.05]})})}
-  for(const [k,y] of[['upper',.094],['lower',-.094]])asm('/brakes.shoes.'+key+'.return_spring_'+k,`Return spring, ${k}`,{},()=>P('spring',`Return spring, ${k}`,join(move(spring(.0055,.0011,.09,14,'x'),0,y,-.041),move(cyl(.0011,.05,'x',6),.065,y,-.041),move(cyl(.0011,.05,'x',6),-.065,y,-.041)),{mat:'spring',ex:[0,0,.09]}));
+  const no=front?(s<0?'271098-6':'271099-4'):'271097-8';
+  asm('/brakes.shoes.'+key,`Brake shoes, ${tag(key)}`,{virtual:1,rot:[0,0,rz]},()=>{
+  for(const [k,g] of front?[['upper',-s],['lower',s]]:[['front',s],['rear',-s]]){const arc=(r0,r1,a)=>{const p=[];for(let i=0;i<=16;i++){const t=-a+2*a*i/16;p.push([g*r1*Math.cos(t),r1*Math.sin(t)])}for(let i=16;i>=0;i--){const t=-a+2*a*i/16;p.push([g*r0*Math.cos(t),r0*Math.sin(t)])}return p};
+    asm('/brakes.shoes.'+key+'.'+k,`Brake shoe, ${tag(key)}, ${k}`,{explode:[g*.14,0,.03]},()=>{
+      P('shoe','Brake shoe',join(move(ext(arc(.147,.150,1.02),.05),0,0,-.04),move(ext(arc(.118,.147,1.13),.004),0,0,-.046)),{mat:'under',cat:[pg,no],catNote:'This number is the shoe kit.'});
+      P('lining','Brake lining',move(ext(arc(.150,.1555,.94),.048),0,0,-.04),{mat:'lining',ex:[g*.05,0,0]},()=>{for(const z of[-.054,-.026])for(let i=0;i<5;i++){const t=-.75+i*.375;F('brake lining',4,8,[g*.1535*Math.cos(t),.1535*Math.sin(t),z],[g*Math.cos(t),Math.sin(t),0],{type:'rivet',mat:'brass',ex:.03})}});
+      if(front)P('adjuster','Brake shoe adjusting screw',join(move(cyl(.005,.04,'z',12),g*.122,.04,-.066),move(ext(circ(.008,6),.006),g*.122,.04,-.088)),{mat:'zinc',cat:[pg,'1560839-1'],ex:[0,0,-.08]},()=>F('brake shoe adjuster lock',10,0,[g*.122,.04,-.0775],[0,0,-1],{type:'nut',washer:false,cat:[pg,'955857-8']}))})}
+  for(const [k,y,n2] of front?[['1',.094,'1565836-2'],['2',-.094,'1565836-2'],['3',.075,'1565854-5'],['4',-.075,'1565854-5']]:[['upper',.094,'1560846-6'],['lower',-.094,'1560847-4']])P('/brakes.shoes.'+key+'.return_spring_'+k,`Brake shoe return spring, ${k}`,join(move(spring(.0055,.0011,.09,14,'x'),0,y,Math.abs(y)<.08?-.033:-.041),move(cyl(.0011,.05,'x',6),.065,y,Math.abs(y)<.08?-.033:-.041),move(cyl(.0011,.05,'x',6),-.065,y,Math.abs(y)<.08?-.033:-.041)),{mat:'spring',system:'brakes',cat:[pg,n2],ex:[0,0,.09]});
+  });
 };
 
-/* one wheel end: local frame at the wheel centre line on the ground plane of the axle, +Z outward, z=0 at the wheel centre plane */
-const wheelEnd=(end,side,key)=>{const N=`${end} ${side}`.replace(/^./,c=>c.toUpperCase()).replace('_',' ');
- asm(`/axle.${end}.portal.${side}`,N+' portal gears',{system:'axles',basis:'approximate',source:'Reduction 2.06:1 from '+S.sheet+' Housing shape is modelled by eye.',explode:[0,0,.06]},()=>{
-  const out=(r)=>{const p=[];for(let i=0;i<=14;i++){const t=PI*i/14;p.push([.072*r*Math.cos(t),AY+.072*r*Math.sin(t)])}for(let i=0;i<=16;i++){const t=PI+PI*i/16;p.push([.108*r*Math.cos(t),HY+.108*r*Math.sin(t)])}return p};
-  const holes=Array.from({length:12},(_,i)=>{const o=out(1.0);const t=i/12*(o.length);const k=Math.floor(t)%o.length,n=(k+1)%o.length,f=t-Math.floor(t);return[(o[k][0]*(1-f)+o[n][0]*f)*.94,HY+((o[k][1]*(1-f)+o[n][1]*f)-HY)*.955]});
-  P('housing_inner','Portal housing, inner half',join(move(ext(out(1),.012,[circ(.040,24,0,AY),circ(.036,24,0,HY)]),0,0,-.166),move(ext(out(1),.034,[out(.88)]),0,0,-.143)),{mat:'axle',ex:[0,0,-.05]},()=>{
-    F('oil drain plug',18,14,[0,HY-.108,-.14],[0,-1,0],{ex:.12})});
-  P('gasket','Portal housing gasket',move(ext(out(1),.001,[out(.88)]),0,0,-.1255),{mat:'gasket',ex:[0,0,.03]});
-  P('housing_outer','Portal housing, outer cover',move(ext(out(1),.012,[circ(.034,24,0,AY),circ(.046,24,0,HY)]),0,0,-.119),{mat:'axle',ex:[0,0,.16]},()=>{
-    holes.forEach(h=>F('portal housing halves',10,45,[h[0],h[1],-.113],[0,0,1]));FL('input bearing cap',Array.from({length:4},(_,i)=>[.045*Math.cos(i*PI/2+.78),AY+.045*Math.sin(i*PI/2+.78),-.108]),8,20,[0,0,1])});
-  P('input_cap','Input bearing cap',move(lathe([[0,-.005],[.055,-.005],[.055,0],[.03,.006],[0,.006]],'z'),0,AY,-.108),{mat:'axle',ex:[0,0,.2]});
+/* one wheel end: +Z outward, z=0 at the wheel centre plane; s is the side (1 right), so local x*s is forward */
+const wheelEnd=(end,side,key,front,s)=>{const N=tag(`${end} ${side}`).replace(/^./,c=>c.toUpperCase()),pg=front?'46-323':'46-327';
+ asm(`/axle.${end}.portal.${side}`,N+' portal gears',{system:'axles',basis:'derived',source:'Called wheel gear in the Volvo C3-series parts catalogue page '+pg+'. Reduction 2.06:1 from '+S.sheet+' Shapes are modelled by eye.',explode:[0,0,.06]},()=>{
+  const out=(r,q=0)=>{const p=[];for(let i=0;i<=14;i++){const t=PI*i/14;p.push([(.066+q)*r*Math.cos(t),AY+(.066+q)*r*Math.sin(t)])}for(let i=0;i<=20;i++){const t=PI+PI*i/20-.0;p.push([(.108+q)*r*Math.cos(t),HY+(.108+q)*r*Math.sin(t)])}return p};
+  const flange=front?[ // cup round the CV joint, with the two king pin seats and the steering lug cast on
+     lathe([[.064,-.238],[.074,-.238],[.078,-.205],[.078,-.172],[.066,-.172],[.066,-.205],[.064,-.238]],'z',36).translate(0,AY,0),
+     ...[1,-1].map(k=>ring(.030,.017,.020,'y',24).translate(0,AY+k*.0835,-.24)),...[1,-1].map(k=>box(.05,.016,.03).translate(0,AY+k*.0815,-.215)),
+     pipe([[s*.07,HY+.01,-.165],[s*.12,HY+.005,-.20],[s*.18,HY+.005,-.25]],.014,{s:12}),ring(.021,.009,.024,'y',20).translate(s*.193,HY+.005,-.255)]
+    :[lathe([[.040,-.182],[.085,-.182],[.085,-.170],[.060,-.166],[.040,-.166],[.040,-.182]],'z',36).translate(0,AY,0)];
+  P('housing','Wheel gear housing',join(move(ext(out(1),.010,[circ(front?.040:.040,24,0,AY)]),0,0,-.169),move(ext(out(1),.050,[out(.89)]),0,0,-.143),move(ext(out(1),.008,[circ(.090,36,0,HY)]),0,0,-.118),move(ring(.040,.0235,.018,'z',26),0,AY,-.121),
+     ...Array.from({length:7},(_,i)=>{const t=(i+.5)/7*2*PI-PI/2;return move(cyl(.011,.05,'z',14),.101*Math.cos(t),HY+.101*Math.sin(t),-.139)}),...flange),{mat:'axle',cat:[pg,front?(s<0?'1522466-0':'1522467-8'):'1522468-6'],catNote:front?'The steering lug is part of this casting.':undefined},()=>{
+    F('wheel gear drain plug',22,14,[0,HY-.108,-.14],[0,-1,0],{ex:.12,size:'M22x1.5 (older housings: 1/2 in x 14)',cat:[pg,{bolt:'947585-6',washer:'18677-5'}]});
+    for(let i=0;i<7;i++){const t=(i+.5)/7*2*PI-PI/2;F('wheel gear bearing housing',10,42,[.101*Math.cos(t),HY+.101*Math.sin(t),-.112],[0,0,1],{type:'stud',ex:.05,cat:[pg,'953287-0']})}
+    if(!front)FC('wheel gear to axle casing',8,.073,12,30,[0,AY,-.194],'z',-1,{a0:.2,cat:[E46[end].p,{bolt:'955561-6',washer:'940280-1'}]})});
+  P('bearing_housing','Wheel bearing housing',join(move(ext(circ(.113,7,0,HY,PI/2-PI/7),.008,[circ(.044,28,0,HY),...Array.from({length:7},(_,i)=>{const t=(i+.5)/7*2*PI-PI/2;return circ(.0055,10,.101*Math.cos(t),HY+.101*Math.sin(t))})]),0,0,-.110),lathe([[.044,-.118],[.056,-.118],[.056,-.096],[.077,-.096],[.077,-.0895],[.056,-.0895],[.0555,-.045],[.0465,-.045],[.0465,-.078],[.040,-.078],[.040,-.092],[.0465,-.092],[.044,-.118]],'z',36).translate(0,HY,0)),{mat:'axle',cat:[pg,'642344-6'],ex:[0,0,.16]},()=>{
+    for(let i=0;i<7;i++){const t=(i+.5)/7*2*PI-PI/2;F('wheel gear bearing housing',10,0,[.101*Math.cos(t),HY+.101*Math.sin(t),-.106],[0,0,1],{type:'nut',cat:[pg,{nut:'940157-1',washer:'941909-4'}]})}});
   const src='Tooth count chosen to give 2.06:1, the ratio in '+S.sheet+' The real count is not confirmed.';
-  P('gear_input','Portal input gear, 17 teeth',move(join(gear(17,.046,.026,.016,'z'),ring(.022,.015,.05,'z',20)),0,AY,-.141),{mat:'gear',basis:'derived',source:src,ex:[0,.04,.10]});
-  P('gear_output','Portal output gear, 35 teeth',move(join(gear(35,.0885,.026,.024,'z'),ring(.034,.023,.036,'z',24)),0,HY,-.141),{mat:'gear',basis:'derived',source:src,ex:[0,-.04,.10]});
-  P('bearing_input_inner','Input gear bearing, inner',move(bearing(.036,.0225,.013),0,AY,-.163),{mat:'bearing',ex:[0,0,.03]});
-  P('bearing_input_outer','Input gear bearing, outer',move(bearing(.034,.0155,.012),0,AY,-.118),{mat:'bearing',ex:[0,0,.13]});
-  P('bearing_output_inner','Output gear bearing, inner',move(bearing(.036,.0235,.013),0,HY,-.163),{mat:'bearing',ex:[0,0,.03]});
-  P('bearing_output_outer','Output gear bearing, outer',move(bearing(.046,.024,.016),0,HY,-.116),{mat:'bearing',ex:[0,0,.13]});
-  P('seal_input','Input shaft seal',move(ring(.036,.0185,.006,'z',28),0,AY,-.1735),{mat:'rubber',ex:[0,0,-.03]});
-  P('seal_output','Output shaft seal',move(ring(.046,.029,.007,'z',28),0,HY,-.1045),{mat:'rubber',ex:[0,0,.22]});
-  P('breather','Portal breather',move(join(cyl(.005,.02),move(cyl(.008,.01),0,.012,0)),0,AY+.08,-.143),{mat:'brass',ex:[0,.08,0]});
+  P('gear_input','Wheel gear, upper (input) gear',move(join(gear(17,.046,.026,.016,'z'),ring(.022,.015,.05,'z',20)),0,AY,-.141),{mat:'gear',cat:[pg,'642372-7'],note:src,ex:[0,.04,.10]});
+  P('gear_output','Wheel gear, lower (output) gear',move(join(gear(35,.0885,.024,.024,'z'),ring(.034,.0235,.034,'z',24).translate(0,0,.012)),0,HY,-.142),{mat:'gear',cat:[pg,'642371-9'],note:src,ex:[0,-.04,.10]});
+  P('bearing_input_ball','Input gear ball bearing',move(bearing(.0375,.0225,.012),0,AY,-.162),{mat:'bearing',cat:[pg,'11017-1'],ex:[0,0,.03]});
+  P('bearing_input_needle','Input gear needle bearing',move(bearing(.0232,.0158,.016),0,AY,-.121),{mat:'bearing',cat:[pg,'183637-8'],ex:[0,0,.13]});
+  for(const [k,z,no] of[['1',-.1695,'943946-4'],['2',-.1548,'943946-4'],['3',-.1712,'914472-6']])P('retaining_ring_'+k,`Input bearing retaining ring ${k}`,move(ring(k==='3'?.0245:.0388,k==='3'?.0205:.0345,.0014,'z',26),0,AY,z),{mat:'spring',cat:[pg,no],ex:[0,0,.05]});
+  if(!front){P('seal_input','Input shaft sealing ring',move(ring(.036,.0185,.006,'z',28),0,AY,-.1755),{mat:'rubber',cat:[pg,'947664-9'],ex:[0,0,-.03]});P('support','Input shaft support',move(ring(.0183,.0168,.022,'z',22),0,AY,-.176),{mat:'steel',cat:[pg,'1560180-0'],ex:[0,0,-.06]})}
+  P('bearing_inner','Wheel bearing, inner',move(bearing(.0438,.0285,.017),0,HY,-.107),{mat:'bearing',cat:[pg,'183505-7'],catNote:'Cup 183505-7 and cone 183506-5.',ex:[0,0,.20]});
+  P('bearing_outer','Wheel bearing, outer',move(bearing(.0462,.0285,.018),0,HY,-.068),{mat:'bearing',cat:[pg,'183430-8'],ex:[0,0,.24]});
+  P('seal_inner','Bearing housing sealing ring, inner',move(ring(.0438,.034,.004,'z',28),0,HY,-.1185),{mat:'rubber',cat:[pg,'959026-6'],ex:[0,0,.13]});
+  P('seal_outer','Wheel bearing sealing ring, outer',move(ring(.0462,.0335,.008,'z',28),0,HY,-.051),{mat:'rubber',cat:[pg,'946099-9'],ex:[0,0,.28]});
+  P('wear_ring','Sealing ring wear ring',move(ring(.0333,.0285,.010,'z',28),0,HY,-.050),{mat:'steel',cat:[pg,'642373-5'],ex:[0,0,.31]});
+  P('breather','Wheel gear breather',move(join(cyl(.005,.02),move(cyl(.008,.01),0,.012,0)),0,AY+.074,-.143),{mat:'brass',ex:[0,.08,0],note:'Not listed on the wheel gear page of the parts catalogue. Position and existence are not confirmed.'});
  });
  asm(`/axle.${end}.hub.${side}`,N+' wheel hub',{system:'axles',at:[0,HY,0],explode:[0,0,.2]},()=>{
-  P('levelplug','Oil level plug, square drive',join(cyl(.009,.012,'x',16),move(box(.008,.0127,.0127),.008,0,0)),{at:[.108,0,-.14],mat:'zinc',ex:[.12,0,-.2],note:'On the portal housing. Owners report it takes a 1/2 inch square drive.'});
-  P('shaft','Hub output shaft',lathe([[0,-.18],[.023,-.18],[.023,-.1],[.028,-.098],[.028,-.03],[.024,-.028],[.024,.035],[.016,.037],[.016,.058],[0,.058]],'z'),{mat:'gear',ex:[0,0,-.04]});
-  P('flange','Wheel hub flange',lathe([[.0245,-.05],[.05,-.05],[.05,-.012],[.128,-.008],[.128,.004],[.06,.008],[.055,.042],[.0245,.042],[.0245,-.05]],'z',40),{mat:'cast'},()=>{for(let i=0;i<5;i++)F('wheel',16,58,[.1025*Math.cos(i*.4*PI),.1025*Math.sin(i*.4*PI),.012],[0,0,1],{type:'stud',ex:.09,mat:'steel'})});
-  P('bearing_inner','Wheel bearing, inner',move(bearing(.05,.0285,.018),0,0,-.082),{mat:'bearing',ex:[0,0,-.05]});
-  P('bearing_outer','Wheel bearing, outer',move(bearing(.05,.0285,.018),0,0,-.06),{mat:'bearing',ex:[0,0,-.03]});
-  P('lock_washer','Hub nut lock washer',move(ring(.026,.0165,.002,'z'),0,0,.043),{mat:'zinc',ex:[0,0,.08]});
-  P('nut','Hub nut',move(ext(circ(.026,6),.013,[circ(.0162,16)]),0,0,.051),{mat:'zinc',ex:[0,0,.12]});
-  P('cap','Hub grease cap',lathe([[.052,.04],[.0545,.04],[.0545,.07],[.045,.078],[0,.08]],'z'),{mat:'rim',ex:[0,0,.18]});
-  asm('brake','Back plate and drum',{system:'brakes',at:[0,0,-.012],explode:[0,0,-.1]},()=>{brake(key)});
-  P('drum','Brake drum',move(lathe([[.05,.004],[.165,.004],[.172,-.004],[.172,-.066],[.158,-.066],[.158,-.004],[.05,-.004],[.05,.004]],'z',56),0,0,-.012),{mat:'cast',basis:'derived',source:'Drum brakes on all wheels from '+S.wiki+' Drum diameter is modelled by eye.',ex:[0,0,.14]},()=>FC('brake drum to hub',2,.075,8,16,[0,0,-.0075],'z',1,{type:'screw'}));
+  P('levelplug','Oil level plug',join(cyl(.0125,.012,'x',16),move(box(.008,.0127,.0127),.008,0,0)),{at:[.108,0,-.14],mat:'zinc',cat:[pg,'960634-4'],catNote:'Thread M22x1.5, on older housings 1/2 in x 14 (plug 952358-0).',ex:[.12,0,-.2],note:'On the wheel gear housing. Owners report it takes a 1/2 inch square drive.'});
+  P('flange','Wheel drive shaft with flange',lathe([[0,-.168],[.0155,-.168],[.0155,-.155],[.0228,-.152],[.0228,-.112],[.028,-.110],[.028,-.030],[.05,-.010],[.128,-.006],[.128,.003],[.06,.006],[.012,.006],[.010,.004],[0,.004]],'z',40),{mat:'cast',cat:[pg,'642369-3'],catNote:'Shaft and wheel flange are one piece, held by a nut inside the wheel gear.'},()=>{for(let i=0;i<8;i++)F('wheel',14,46,[PCR*Math.cos(i*PI/4),PCR*Math.sin(i*PI/4),.012],[0,0,1],{type:'stud',ex:.09,mat:'steel',cat:[pg,'642414-7']})});
+  P('o_ring','Drive shaft O-ring',move(torus(.0185,.0014,'z',26,8),0,0,-.1545),{mat:'rubber',cat:[pg,'949658-9'],ex:[0,0,-.24]});
+  P('washer','Drive shaft nut washer',move(ring(.026,.0162,.004,'z'),0,0,-.1575),{mat:'zinc',cat:[pg,'945792-0'],ex:[0,0,-.27]});
+  P('nut','Drive shaft nut',move(ext(circ(.021,6),.008,[circ(.0157,16)]),0,0,-.1637+.0005),{mat:'zinc',cat:[pg,'1523031-1'],catNote:'On the inner end of the shaft, inside the wheel gear housing.',ex:[0,0,-.32]});
+  asm('brake','Back plate',{system:'brakes',at:[0,0,-.012],explode:[0,0,-.1]},()=>{brake(key,front,s)});
+  P('drum','Brake drum',move(join(lathe([[.05,.0175],[.165,.0175],[.176,.008],[.176,-.066],[.158,-.066],[.158,.0135],[.05,.0135],[.05,.0175]],'z',56),...Array.from({length:24},(_,i)=>{const g=box(.006,.010,.066);g.translate(0,.180,-.028);g.rotateZ(i/24*2*PI);return g})),0,0,-.012),{mat:'cast',system:'brakes',cat:[front?'51-345':'51-347','642355-2'],ex:[0,0,.14]});
  });
  wheel('/wheels.'+key,{at:[0,HY,0],name:N+' wheel'});
 };
 
-const diff=(z,front)=>asm('differential','Differential and final drive',{system:'axles',at:[0,AY,z],source:'Final drive 2.91:1 and vacuum differential lock from '+S.sheet+' Shapes are modelled by eye.',explode:[0,0,0]},()=>{const f=front==='front'?-1:1; // pinion points to the middle of the vehicle
- P('housing','Axle housing, centre',join(lathe([[.13,-.075],[.168,-.075],[.187,-.045],[.194,-.012],[.194,.012],[.187,.045],[.168,.075],[.13,.075],[.16,.055],[.168,0],[.16,-.055],[.13,-.075]],'x',44)),{mat:'axle',note:'Lowest point set to 380 mm ground clearance.',basis:'derived',source:'Ground clearance 380 mm from '+S.sheet},()=>{
-   F('axle oil drain plug',18,16,[0,-.189,0],[0,-1,0],{ex:.12});F('axle oil filler plug',18,16,[-f*.075,-.03,.13],[-f,0,0],{ex:.12})});
- P('carrier','Differential carrier (pinion housing)',lathe([[.165,0],[.168,0],[.168,.012],[.11,.03],[.06,.09],[.052,.14],[.038,.14],[.038,.09],[.09,.02],[.165,0]].map(([r,x])=>[r,f>0?x+.075:-(x+.075)]).sort((a,b)=>0),'x',40),{mat:'axle',ex:[f*.42,0,0]},()=>FC('differential carrier',10,.155,10,30,[f*.088,0,0],'x',f));
- P('carrier_gasket','Differential carrier gasket',move(ring(.168,.13,.001,'x',44),f*.0755,0,0),{mat:'gasket',ex:[f*.2,0,0]});
- P('cover','Differential cover',lathe([[0,.05],[.09,.046],[.14,.02],[.150,.006],[.168,.006],[.168,0],[.146,0],[.085,.040],[0,.044]].map(([r,x])=>[r,-f*(x+.0755)]),'x',44),{mat:'axle',ex:[-f*.35,0,0]},()=>FC('differential cover',10,.159,8,20,[-f*.0815,0,0],'x',-f));
- const src='Tooth count chosen to give 2.91:1, the ratio in '+S.sheet+' The real count is not confirmed.';
- P('crown_wheel','Crown wheel, 32 teeth',move(join(gear(32,.112,.018,.062,'z'),cone(.112,.085,.012,'z',32).translate(0,0,.014)),0,0,.03),{mat:'gear',basis:'derived',source:src,ex:[f*.16,0,.09]},()=>FC('crown wheel to differential case',8,.072,10,24,[0,0,.05],'z',1));
- P('pinion','Drive pinion, 11 teeth',join(move(gear(11,.042,.04,0,'x',.22),f*.088,0,0),move(cyl(.0175,.13,'x'),f*.16,0,0)),{mat:'gear',basis:'derived',source:src,ex:[f*.58,0,0]});
- P('pinion_bearing_inner','Pinion bearing, inner',move(bearing(.038,.018,.02,'x'),f*.125,0,0),{mat:'bearing',ex:[f*.62,0,0]});
- P('pinion_bearing_outer','Pinion bearing, outer',move(bearing(.038,.018,.018,'x'),f*.185,0,0),{mat:'bearing',ex:[f*.70,0,0]});
- P('pinion_seal','Pinion seal',move(ring(.038,.021,.008,'x'),f*.205,0,0),{mat:'rubber',ex:[f*.76,0,0]});
- P('pinion_flange','Pinion flange',join(move(cyl(.046,.010,'x'),f*.236,0,0),move(ring(.025,.0176,.03,'x'),f*.222,0,0)),{mat:'steel',ex:[f*.82,0,0]},()=>F('pinion flange',16,0,[f*.241,0,0],[f,0,0],{type:'nut'}));
+/* axle data per position: p = catalogue page */
+export const E46={};
+const diff=(end,front,o)=>asm('differential','Differential and final drive',{system:'axles',at:[0,AY,0],basis:'derived',source:`Final drive ${o.ratioText} Vacuum differential lock from ${S.sheet} Shapes are modelled by eye.`,explode:[0,0,0]},()=>{const f=end==='front'?-1:1,pg=o.dpg,ap=E46[end],E=front?.47:.572; // pinion points to the middle of the vehicle
+ const arm=s=>{const g=new T.CylinderGeometry(.062,.105,.16,4,1);g.rotateY(PI/4);g.rotateX(s*PI/2);g.scale(.85,.92,1);g.translate(0,0,s*.225);const q=box(.088,.088,E-.30);q.translate(0,0,s*(.295+E-.0)/2);return[g,q,move(ring(.088,.044,.012,'z'),0,0,s*(E-.0)),move(ring(.058,.044,.03,'z'),0,0,s*(E-.02))]};
+ P('housing','Axle casing',join(lathe([[.150,-.062],[.170,-.062],[.170,-.050],[.187,-.030],[.194,-.004],[.187,.030],[.167,.070],[.115,.110],[.05,.129],[0,.132],[0,.125],[.05,.122],[.110,.104],[.160,.066],[.178,.028],[.186,-.004],[.178,-.030],[.150,-.05],[.150,-.062]].map(([r,x])=>[r,x]),'x',44).rotateY(f>0?PI:0),...arm(1),...arm(-1)),{mat:'axle',note:'Lowest point set to 380 mm ground clearance from the data sheet.',cat:[ap.p,ap.casing],catNote:'One casting from flange to flange.'},()=>{
+   F('axle oil drain plug',22,16,[-f*.005,-.189,0],[0,-1,0],{ex:.12,size:'M22x1.5 (older casings: 1/2 in x 14)',cat:[ap.p,{bolt:'947585-6',washer:'18677-5'}]});F('axle oil filler plug',22,16,[-f*.090,-.06,.045],[-f,0,0],{ex:.12,size:'M22x1.5 (older casings: 1/2 in x 14)',cat:[ap.p,{bolt:'960634-4',washer:'18677-5'}]});FC('differential carrier',12,.162,10,46,[f*.076,0,0],'x',f,{type:'stud',ex:.05,cat:[ap.p,'643737-0']})});
+ P('carrier','Differential carrier (gear housing)',join(lathe([[.170,.063],[.170,.073],[.140,.076],[.098,.105],[.060,.150],[.052,.215],[.038,.215],[.038,.115],[.085,.095],[.120,.066],[.170,.063]],'x',40),...Array.from({length:8},(_,i)=>box(.075,.055,.007).translate(.115,.088,0).rotateX(i*PI/4))).rotateY(f>0?0:PI),{mat:'axle',cat:[pg,'1522465-2'],ex:[f*.42,0,0]},()=>FC('differential carrier',12,.162,10,0,[f*.0735,0,0],'x',f,{type:'nut',cat:[ap.p,{nut:'950354-1',washer:'961170-8'}]}));
+ const src=`Tooth count chosen to give ${o.ratio}:1. The real count is not confirmed.`,[nz,cz]=o.teeth;
+ P('crown_wheel',`Crown wheel`,move(join(gear(cz,.112,.018,.062,'z'),cone(.112,.085,.012,'z',32).translate(0,0,.014)),0,0,.03),{mat:'gear',cat:[pg,o.crown],catNote:'Sold as a set with the pinion.',note:src,ex:[f*.16,0,.09]},()=>FC('crown wheel to differential housing',10,.074,10,24,[0,0,.05],'z',1,{washer:false,cat:[pg,'102728-3']}));
+ P('pinion','Drive pinion',join(move(gear(nz,.042,.04,0,'x',.22),f*.088,0,0),move(cyl(.0175,.14,'x'),f*.165,0,0)),{mat:'gear',cat:[pg,o.crown],catNote:'Sold as a set with the crown wheel.',note:src,ex:[f*.58,0,0]});
+ P('pinion_bearing_inner','Pinion bearing, inner',move(bearing(.038,.018,.02,'x'),f*.127,0,0),{mat:'bearing',cat:[pg,'181303-9'],catNote:'Cone 181303-9 and cup 181304-7.',ex:[f*.62,0,0]});
+ P('pinion_shim','Pinion bearing shims',move(ring(.030,.018,.002,'x'),f*.1145,0,0),{mat:'brass',cat:[pg,'84218-7'],catNote:'As many as needed, 0.35 and 0.10 mm thick.',ex:[f*.60,0,0]});
+ P('pinion_spacer','Pinion spacer sleeve',move(ring(.022,.018,.034,'x'),f*.155,0,0),{mat:'steel',cat:[pg,o.sleeve],ex:[f*.66,0,0]});
+ P('pinion_bearing_outer','Pinion bearing, outer',move(bearing(.038,.018,.018,'x'),f*.187,0,0),{mat:'bearing',cat:[pg,'181301-3'],catNote:'Cone 181301-3 and cup 181302-1.',ex:[f*.70,0,0]});
+ P('pinion_seal_washer','Pinion sealing washer',move(ring(.034,.018,.0015,'x'),f*.1985,0,0),{mat:'steel',cat:[pg,'80506-9'],ex:[f*.74,0,0]});
+ P('pinion_seal','Pinion seal',move(ring(.038,.0255,.008,'x'),f*.206,0,0),{mat:'rubber',cat:[pg,'942905-1'],ex:[f*.77,0,0]});
+ P('pinion_dust_cover','Pinion dust cover',move(ring(.050,.0255,.003,'x'),f*.217,0,0),{mat:'steel',cat:[pg,'81388-1'],ex:[f*.80,0,0]});
+ P('pinion_flange','Pinion companion flange',join(move(cyl(.046,.010,'x'),f*.236,0,0),move(ring(.025,.0176,.03,'x'),f*.222,0,0)),{mat:'steel',cat:[pg,'384720-9'],ex:[f*.84,0,0]},()=>F('pinion flange',16,0,[f*.241,0,0],[f,0,0],{type:'nut',washer:false,cat:[pg,'946831-5']}));
+ P('oil_scraper','Oil scraper with spring',join(cyl(.005,.03,'y',12),spring(.004,.0008,.025,6).translate(0,-.027,0)),{at:[f*.05,-.128,.03],mat:'steel',cat:[pg,'644714-8'],catNote:'Spring 640248-1.',ex:[f*.25,-.15,0]});
  asm('centre','Differential gears',{explode:[f*.16,0,0]},()=>{
-  P('case','Differential case',lathe([[.026,-.075],[.034,-.075],[.034,-.05],[.058,-.045],[.058,.02],[.084,.021],[.084,.029],[.034,.029],[.034,.075],[.026,.075],[.026,.02],[.05,.018],[.05,-.038],[.026,-.044],[.026,-.075]],'z',32),{mat:'cast'});
-  for(const s of[1,-1]){P('side_gear_'+(s>0?'right':'left'),`Side gear, ${s>0?'right':'left'}`,move(join(cone(s>0?.022:.036,s>0?.036:.022,.014,'z',16),ring(.024,.015,.02,'z')),0,0,s*.022-.012),{mat:'gear',ex:[0,0,s*.13]});
-   P('spider_gear_'+(s>0?'upper':'lower'),`Differential pinion gear, ${s>0?'upper':'lower'}`,move(gear(10,.021,.013,.007,'y',.2),0,s*.031,-.012),{mat:'gear',ex:[0,s*.1,0]});
-   P('bearing_'+(s>0?'right':'left'),`Differential bearing, ${s>0?'right':'left'}`,move(bearing(.052,.0345,.018),0,0,s*.066),{mat:'bearing',ex:[0,0,s*.09]})}
-  P('spider_shaft','Differential pinion shaft',move(cyl(.0068,.1,'y',14),0,0,-.012),{mat:'gear',ex:[.12,0,0]});
+  P('case','Differential housing',lathe([[.026,-.075],[.034,-.075],[.034,-.05],[.058,-.045],[.058,.02],[.084,.021],[.084,.029],[.034,.029],[.034,.075],[.026,.075],[.026,.02],[.05,.018],[.05,-.038],[.026,-.044],[.026,-.075]],'z',32),{mat:'cast',cat:[pg,o.four?'1526556-4':'640244-0']},()=>{if(o.four)FC('differential housing halves',12,.053,8,22,[0,0,-.046],'z',-1,{cat:[pg,{bolt:'963226-6',washer:'941907-8'}]})});
+  for(const s of[1,-1]){const S2=s>0?'right':'left';P('side_gear_'+S2,`Differential side gear, ${S2}`,move(join(cone(s>0?.022:.036,s>0?.036:.022,.014,'z',16),ring(.024,.015,.02,'z')),0,0,s*.022-.012),{mat:'gear',cat:[pg,o.four?'273751-8':'273224-6'],catNote:'This number is the gear set.',ex:[0,0,s*.13]});
+   P('thrust_washer_'+S2,`Side gear thrust washer, ${S2}`,move(ring(.030,.0155,.0012,'z',24),0,0,s*.0332-.012),{mat:'brass',cat:[pg],catNote:'Chosen by thickness.',ex:[0,0,s*.16]});
+   P('bearing_'+S2,`Differential bearing, ${S2}`,move(bearing(.052,.0345,.018),0,0,s*.066),{mat:'bearing',cat:[pg,'183482-9'],catNote:'Cone 183482-9 and cup 183481-1.',ex:[0,0,s*.09]});
+   P('bearing_adjuster_'+S2,`Differential bearing adjuster, ${S2}`,move(gear(24,.053,.007,.040,'z',.08),0,0,s*.0795),{mat:'steel',cat:[pg,'640246-5'],ex:[0,0,s*.15]});
+   P('bearing_cap_'+S2,`Differential bearing cap, ${S2}`,move(ext([...Array.from({length:15},(_,i)=>[-f*.064*Math.sin(PI*i/14),.064*Math.cos(PI*i/14)]),...Array.from({length:15},(_,i)=>[-f*.0525*Math.sin(PI*(14-i)/14),.0525*Math.cos(PI*(14-i)/14)])],.018),0,0,s*.068),{mat:'cast',cat:[pg],ex:[-f*.12,0,s*.02]},()=>{FL('differential bearing cap',[[-f*.012,.066,s*.068],[-f*.012,-.066,s*.068]],10,60,[-f,0,0],{cat:[pg,{bolt:'960719-3',washer:'15007-8'}]});F('bearing adjuster lock plate',6,14,[-f*.064,0,s*.068],[-f,0,0],{cat:[pg,{bolt:'955512-9',washer:'941906-0'}]})})}
+  for(const [k,r] of o.four?[['1',0],['2',PI/2],['3',PI],['4',-PI/2]]:[['upper',0],['lower',PI]]){const y=move(gear(10,.021,.013,.007,'y',.2),0,.031,0).rotateZ(r).translate(0,0,-.012),w=move(ring(.017,.0072,.0012,'y',20),0,.0385,0).rotateZ(r).translate(0,0,-.012),d=[-Math.sin(r)*.1,Math.cos(r)*.1,0];
+   P('spider_gear_'+k,`Differential pinion gear, ${k}`,y,{mat:'gear',cat:[pg,o.four?'273751-8':'273224-6'],catNote:'This number is the gear set.',ex:d});P('spider_washer_'+k,`Pinion gear thrust washer, ${k}`,w,{mat:'brass',cat:[pg,'384209-3'],ex:d.map(v=>v*1.3)})}
+  if(o.four)P('spider_shaft','Differential spider',move(join(cyl(.0068,.1,'y',14),cyl(.0068,.1,'x',14)),0,0,-.012),{mat:'gear',cat:[pg,'1563868-7'],ex:[0,0,-.2]});
+  else{P('spider_shaft','Differential pinion spindle',move(cyl(.0068,.1,'y',14),0,0,-.012),{mat:'gear',cat:[pg,'384201-0'],ex:[.12,0,0]});P('spider_pin','Spindle spring pin',move(cyl(.002,.03,'z',10),0,.045,-.012),{mat:'steel',cat:[pg,'951981-0'],ex:[.12,.05,0]})}
  });
- asm(`/axle.${front}.difflock`,'Differential lock',{explode:[0,.1,-.05]},()=>{
-  P('sleeve','Lock sleeve',move(join(ring(.040,.028,.02,'z'),gear(24,.044,.008,.028,'z')),0,0,-.092),{mat:'gear',ex:[0,0,-.1]});
-  P('fork','Lock shift fork',join(move(ext([[-.05,.0],[-.044,.0],[-.03,.035],[0,.045],[.03,.035],[.044,0],[.05,0],[.036,.043],[.012,.056],[.012,.10],[-.012,.10],[-.012,.056],[-.036,.043]],.008),0,0,-.092)),{mat:'cast',ex:[0,.06,-.04]});
-  P('rod','Lock shift rod',move(cyl(.006,.11,'z',14),0,.098,-.12),{mat:'steel',ex:[0,.09,-.08]});
-  asm('actuator','Lock vacuum actuator',{},()=>{P('chamber','Lock vacuum chamber',move(lathe([[0,-.028],[.036,-.028],[.045,-.01],[.05,-.003],[.05,.003],[.045,.01],[.036,.028],[0,.028]],'z'),0,.098,-.20),{mat:'under',ex:[0,.05,-.2]},()=>{for(let i=0;i<6;i++)F('lock vacuum chamber',5,12,[.047*Math.cos(i*PI/3),.098+.047*Math.sin(i*PI/3),-.197],[0,0,1])});
-   P('diaphragm','Lock vacuum diaphragm',move(lathe([[.007,-.0006],[.047,-.0006],[.047,.0006],[.007,.0006],[.007,-.0006]],'z'),0,.098,-.2),{mat:'rubber',ex:[0,.05,-.13]})});
-  P('hose','Lock vacuum hose',pipe([[0,.098,-.228],[0,.12,-.245],[f*.02,.19,-.24],[f*.06,.24,-.2]],.005),{mat:'rubber',ex:[0,.14,-.12]});
-  P('switch','Lock indicator switch',move(join(cyl(.007,.02),move(cyl(.0095,.008,'y',6),0,.006,0)),0,.118,-.13),{mat:'brass',ex:[0,.15,0]});
+ const n=(k)=>[ap.p,k];
+ asm(`/axle.${end}.difflock`,'Differential lock',{explode:[0,.1,-.05]},()=>{const Z=-.115;
+  P('sleeve','Dog clutch (lock sleeve)',move(join(ring(.040,.028,.02,'z'),gear(12,.044,.008,.028,'z',.2)),0,0,Z),{mat:'gear',cat:n('643964-0'),ex:[0,0,-.1]});
+  P('companion','Lock companion flange',move(join(ring(.034,.0175,.022,'z'),gear(12,.044,.008,.018,'z',.2)),0,0,Z+.026),{mat:'gear',cat:n('643883-2'),ex:[0,0,-.05]});
+  P('retaining_ring','Dog clutch retaining ring',move(ring(.0275,.0225,.0015,'z'),0,0,Z+.011),{mat:'spring',cat:n('944100-7'),ex:[0,0,-.07]});P('washer','Dog clutch washer',move(ring(.0275,.018,.0015,'z'),0,0,Z+.0135),{mat:'steel',cat:n('944101-5'),ex:[0,0,-.06]});
+  P('fork','Lock selector fork',join(move(ext([[-.05,.0],[-.044,.0],[-.03,.035],[0,.045],[.03,.035],[.044,0],[.05,0],[.036,.043],[.012,.056],[.012,.085],[-.012,.085],[-.012,.056],[-.036,.043]],.008),0,0,Z),box(.02,.010,.05).translate(0,.080,Z-.02)),{mat:'cast',cat:n('643382-5'),ex:[0,.06,-.04]});
+  for(const k of[1,-1])P('fork_pin_'+(k>0?1:2),`Selector fork pin ${k>0?1:2}`,move(cyl(.004,.012,'x',12),k*.044,0,Z),{mat:'steel',cat:n('637773-3'),ex:[k*.04,.03,0]});
+  P('lock_brace','Selector fork lock brace',pipe([[.050,.0,Z+.005],[.050,-.02,Z+.005],[0,-.052,Z+.005],[-.050,-.02,Z+.005],[-.050,0,Z+.005]],.0014,{s:6}),{mat:'spring',cat:n('637774-1'),ex:[0,-.05,0]});
+  P('stub','Selector fork pivot',move(cyl(.006,.11,'x',14),.0,.066,Z),{mat:'steel',cat:n('643381-7'),ex:[.1,.05,0]},()=>F('selector fork pivot',10,0,[.054,.066,Z],[1,0,0],{type:'nut',cat:n({nut:'950353-3',washer:'947620-1'})}));P('stub_o_ring','Fork pivot O-ring',move(torus(.0068,.0011,'x',18,8),-.047,.066,Z),{mat:'rubber',cat:n('955981-6'),ex:[-.05,.05,0]});
+  P('clevis_pin','Pull rod clevis pin',move(cyl(.003,.026,'x',12),0,.080,Z-.04),{mat:'zinc',cat:n('913103-8'),catNote:'With washer 940090-4 and split pin 907824-7.',ex:[.06,.08,0]});
+  const ay=.155,az=Z-.04;P('rod','Lock pull rod',move(join(cyl(.0045,.075,'y',14),box(.012,.016,.010).translate(0,-.036,0)),0,.116,az),{mat:'steel',cat:n('643380-9'),ex:[0,.09,0]});
+  asm('actuator','Lock vacuum actuator',{explode:[0,.12,0]},()=>{const at=[0,ay,az],L=(p,a='y')=>lathe(p,a,36);
+   P('gasket','Actuator gasket',ring(.016,.008,.001),{at:[0,ay-.026,az],mat:'gasket',cat:n('18677-5')});
+   P('chamber','Lock vacuum cylinder, lower half',L([[.008,-.025],[.030,-.025],[.046,-.012],[.052,-.002],[.052,0],[.044,0],[.028,-.022],[.008,-.022],[.008,-.025]]),{at,mat:'under',cat:n('639987-7')});
+   P('sleeve_nut','Actuator fixing nut',join(ext(circ(.0125,6),.006,[circ(.0065,12)]).rotateX(PI/2),ring(.0085,.0062,.018).translate(0,-.008,0)),{at:[0,ay-.018,az],mat:'zinc',cat:n('643379-1'),ex:[0,.03,0]});
+   F('lock pull rod, lower',8,0,[0,ay-.013,az],[0,1,0],{type:'nut',washer:false,cat:n('955846-1'),ex:.05});
+   P('plate','Diaphragm washer',ring(.034,.0045,.0015),{at:[0,ay-.004,az],mat:'zinc',cat:n('639989-3'),ex:[0,.05,0]});P('diaphragm_gasket','Diaphragm sealing washer',ring(.009,.0045,.001),{at:[0,ay-.0025,az],mat:'gasket',cat:n('947620-1'),ex:[0,.06,0]});
+   P('diaphragm','Lock vacuum diaphragm',L([[.0045,-.0018],[.034,-.0018],[.040,.004],[.044,.0],[.052,.0],[.052,.0014],[.045,.0014],[.040,.0056],[.033,-.0004],[.0045,-.0004],[.0045,-.0018]]),{at,mat:'rubber',cat:n('639991-9'),ex:[0,.08,0]},()=>F('lock diaphragm',8,0,[0,ay+.002,az],[0,1,0],{type:'nut',washer:false,cat:n('950372-3'),ex:.04}));
+   P('spring','Lock actuator spring',spring(.015,.0016,.026,4),{at:[0,ay+.016,az],mat:'spring',cat:n('637759-2'),ex:[0,.13,0]});
+   P('cover','Lock vacuum cylinder, cover',join(L([[.052,.0014],[.052,.004],[.046,.012],[.034,.030],[.012,.034],[.006,.034],[.006,.031],[.030,.028],[.044,.010],[.052,.0014]]),cyl(.004,.03,'x',12).translate(.040,.030,0)),{at,mat:'under',cat:n('639990-1'),ex:[0,.17,0]});
+   P('set_screw','Actuator set screw',cyl(.0045,.03,'y',12),{at:[0,ay+.038,az],mat:'zinc',cat:n('962947-8'),catNote:'Lock nut 955791-9.',ex:[0,.23,0]},()=>F('actuator set screw',8,0,[0,ay+.035,az],[0,1,0],{type:'nut',washer:false,cat:n('955791-9'),ex:.05}));
+   P('cap','Actuator cap',L([[0,.056],[.010,.056],[.011,.040],[.008,.040],[.008,.053],[0,.053],[0,.056]].reverse()),{at,mat:'black',cat:n('640312-5'),catNote:'Gasket 957173-8.',ex:[0,.28,0]});
+   for(let i=0;i<3;i++){const t=i*2*PI/3+.4,c=[.0535*Math.cos(t),ay+.0007,az+.0535*Math.sin(t)];for(const k of[1,-1])P(`clamp_${i*2+(k>0?1:2)}`,`Actuator clamp ${i*2+(k>0?1:2)}`,box(.014,.006,.012).rotateY(-t),{at:[c[0],c[1]+k*.0048,c[2]],mat:'zinc',cat:n('640075-8'),ex:[.04*Math.cos(t),k*.03,.04*Math.sin(t)]});F('actuator clamp',5,24,[.056*Math.cos(t),ay+.0085,az+.056*Math.sin(t)],[0,1,0],{washer:false,nut:.0157,cat:n({bolt:'955640-8',washer:'955893-3',nut:'950382-2'})})}});
+  P('hose','Lock vacuum hose',pipe([[.055,ay+.030,az],[.085,ay+.034,az],[f*.02+.07,ay+.06,az-.02],[f*.06,.24,-.2]],.005),{mat:'rubber',ex:[0,.14,-.12]});
  });
+ if(o.pto){asm('/axle.'+end+'.pto','Power take-off to the second rear axle',{system:'axles',basis:'derived',source:'Volvo C3-series parts catalogue pages 46-311 and 48-335. Shape and position are modelled by eye.',explode:[0,.35,.1]},()=>{const y=.20,z=.045,q=k=>['48-335',k];
+  P('housing','Power take-off housing',join(ring(.052,.040,.075,'x',28),box(.10,.012,.10).translate(0,-.05,0)),{at:[.10,y,z],mat:'cast',cat:q('643882-4')},()=>FL('power take-off to carrier',[[.06,y-.044,z+.042],[.14,y-.044,z+.042],[.10,y-.044,z+.042],[.06,y-.044,z-.042],[.14,y-.044,z-.042],[.10,y-.044,z-.042]],10,0,[0,1,0],{type:'nut',washer:false,cat:['46-319','950354-1']}));
+  P('idler_gear','Power take-off idler gear',gear(20,.034,.03,.016,'x'),{at:[.10,y-.058,z],mat:'gear',cat:q('638184-2'),ex:[0,-.08,0]});P('idler_shaft','Idler gear shaft',cyl(.010,.08,'x',16),{at:[.10,y-.058,z],mat:'steel',cat:q('641456-9'),ex:[.12,-.08,0]});P('gear','Power take-off gear',gear(20,.034,.03,.014,'x'),{at:[.10,y,z],mat:'gear',cat:q('642426-1'),ex:[.16,0,0]});
+  P('shaft','Power take-off shaft',cyl(.0135,.36,'x',18),{at:[-.05,y,z],mat:'gear',cat:q('642425-3'),ex:[.3,0,0]});P('bearing_front','Power take-off bearing, front',bearing(.036,.014,.014,'x'),{at:[.128,y,z],mat:'bearing',cat:q('19578-4'),ex:[.2,0,0]});P('bearing_rear','Power take-off bearing, rear',bearing(.030,.014,.014,'x'),{at:[-.195,y,z],mat:'bearing',cat:q('11013-0'),ex:[-.12,0,0]});
+  P('cover','Power take-off cover',cyl(.052,.010,'x',28),{at:[.1425,y,z],mat:'cast',cat:q('642462-4'),ex:[.24,0,0]},()=>FC('power take-off cover',6,.044,8,20,[.1475,y,z],'x',1,{cat:q({bolt:'955513-7',washer:'955893-3'})}));
+  P('tube','Power take-off tube',lathe([[.031,-.21],[.034,-.21],[.036,-.18],[.042,.04],[.052,.052],[.052,.060],[.039,.060],[.039,.04],[.031,-.18],[.031,-.21]],'x',30),{at:[0,y,z],mat:'cast',cat:q('643881-6'),ex:[-.08,0,0]},()=>FC('power take-off tube',6,.047,8,22,[.0515,y,z],'x',-1,{cat:q({bolt:'955512-9',washer:'955893-3'})}));
+  P('seal','Power take-off sealing ring',ring(.030,.021,.007,'x'),{at:[-.206,y,z],mat:'rubber',cat:q('948635-8'),ex:[-.16,0,0]});P('flange','Power take-off companion flange',join(cyl(.046,.010,'x').translate(-.012,0,0),ring(.0205,.0138,.028,'x')),{at:[-.216,y,z],mat:'steel',cat:q('384720-9'),ex:[-.2,0,0]},()=>F('power take-off flange',16,0,[-.233,y,z],[-1,0,0],{type:'nut',washer:false,cat:q('946831-5')}));
+  P('support','Power take-off bearing support',join(ring(.046,.037,.012,'x').translate(-.13,y,z),box(.012,.125,.08).translate(-.13,y-.105,z)),{mat:'cast',cat:['46-311','1561048-8'],ex:[0,.05,0]},()=>FL('power take-off support',[[-.137,.045,z+.025],[-.137,.045,z-.025],[-.137,.075,z+.025],[-.137,.075,z-.025]],10,26,[-1,0,0],{cat:['46-311',{bolt:'940135-7',washer:'941907-8'}]}));
+ })}
 });
 
-const leafPack=(s,o)=>{const L=o.half||.56,n=o.leaves||6,y=o.y;
- asm('spring','Leaf spring',{system:'suspension',explode:[0,0,s*.02]},()=>{
-  for(let i=0;i<n;i++){const l=L*(1-i*.135),p=[],q=[],t=.0075,yy=x=>y-i*(t+.0005)+.055*(x/L)**2;for(let k=0;k<=18;k++){const x=-l+2*l*k/18;p.push([x,yy(x)+t/2]);q.push([x,yy(x)-t/2])}
-   const g=[ext([...p,...q.reverse()],.06)];if(!i)for(const e of[1,-1])g.push(ring(.0195,.0135,.06,'z').translate(e*(L+.012),y+.055+.012,0));
-   P('leaf_'+(i+1),i?`Spring leaf ${i+1}`:'Main spring leaf',join(g),{mat:'leaf',ex:[0,-.035*i,0]})}
-  F('spring centre',10,n*8+22,[0,y+.012,0],[0,1,0],{type:'cap',nut:n*.008+.014,ex:.1});
-  for(const e of[1,-1]){P('clip_'+(e>0?'front':'rear'),`Spring clip, ${e>0?'front':'rear'}`,move(ext(rrect(-.034,-.03,.034,.02,.003,2),.022,[rrect(-.031,-.027,.031,.017,.002,2)]).rotateY(PI/2),e*L*.62,y+.012,0),{mat:'steel',ex:[0,.05,0]},()=>F('spring clip',8,70,[e*L*.62,y+.026,.034],[0,0,1],{nut:.068}));
-   P('bush_'+(e>0?'front':'rear'),`Spring eye bush, ${e>0?'front':'rear'}`,move(join(ring(.0133,.0085,.07,'z'),ring(.018,.0085,.004,'z').translate(0,0,.034),ring(.018,.0085,.004,'z').translate(0,0,-.034)),e*(L+.012),y+.067,0),{mat:'rubber',ex:[0,0,s*.1]});
-   F('spring eye',16,95,[e*(L+.012),y+.067,s*.042],[0,0,s],{nut:.084,ex:.16})}
+/* leaf spring. underslung C303 type (eyes at both ends) */
+const leafPack=(s,o)=>{const L=o.half,n=o.leaves.length,y=o.y;
+ asm('spring','Leaf spring',{system:'suspension',basis:'derived',partNo:o.no,source:`Volvo part ${o.no}, ${n} leaves, Volvo C3-series parts catalogue page ${o.pg}. Length, thickness and camber are modelled by eye.`,explode:[0,-.03,s*.02]},()=>{
+  for(let i=0;i<n;i++){const l=L*(1-i*(.86/n)),p=[],q=[],t=.0068,yy=x=>y-i*(t+.0004)+.055*(x/L)**2;for(let k=0;k<=18;k++){const x=-l+2*l*k/18;p.push([x,yy(x)+t/2]);q.push([x,yy(x)-t/2])}
+   const g=[ext([...p,...q.reverse()],.06)];if(!i)for(const e of[1,-1])g.push(ring(.0195,.0135,.06,'z').translate(e*(L+.012),y+.055+.012,0));if(i===1)g.push(ring(.0245,.0202,.06,'z').translate(L+.012,y+.067,0));
+   P('leaf_'+(i+1),i?`Spring leaf ${i+1}`:'Main spring leaf',join(g),{mat:'leaf',cat:[o.pg,o.leaves[i]||undefined],ex:[0,-.035*i,0]})}
+  F('spring centre',10,n*8+22,[0,y+.010,0],[0,1,0],{type:'cap',washer:false,nut:n*.0072+.014,nutWasher:false,ex:.1,cat:[o.pg,{bolt:n<8?'940014-4':'940015-1',nut:'1561254-2'}]});
+  for(const e of[1,-1]){const k=e>0?'front':'rear';P('clip_'+k,`Spring clip, ${k}`,move(ext(rrect(-.034,-.038,.034,.016,.003,2),.022,[rrect(-.031,-.035,.031,.013,.002,2)]).rotateY(PI/2),e*L*.40,y+.010,0),{mat:'steel',cat:[o.pg,'208018-2'],ex:[0,.05,0]},()=>F('spring clip',8,10,[e*L*.40,y-.0265,0],[0,-1,0],{type:'rivet',cat:[o.pg,'17723-8']}));
+   P('bush_'+k,`Spring eye bush, ${k}`,move(ring(.0133,.0085,.070,'z'),e*(L+.012),y+.067,0),{mat:'rubber',cat:[o.pg,'637790-7'],ex:[0,0,s*.1]});
+   for(const w of[1,-1])P(`eye_washer_${k}_${w>0?'right':'left'}`,`Spring eye washer, ${k}, ${w>0?'right':'left'}`,ring(.018,.0085,.003,'z').translate(e*(L+.012),y+.067,w*.0365),{mat:'zinc',cat:[o.sp,'641375-1'],ex:[0,0,w*.12]});
+   F('spring eye',16,100,[e*(L+.012),y+.067,s*.0465],[0,0,s],{washer:false,nut:.093,nutWasher:false,ex:.16,size:'5/8 inch',cat:[o.sp,{bolt:'1561953-9',nut:'955829-7'}]})}
  })};
 
 export const SPRING_Z=.42;
+const hollow=(x,y0,y1,z,pg,no,lobes,sc)=>{const h=y1-y0,p=[[0,y0]];for(let i=0;i<lobes;i++){const a=y0+h*i/lobes,d=h/lobes;p.push([.036,a+.002],[.046,a+d*.25],[.046,a+d*.75],[.036,a+d-.002])}p.push([0,y1]);
+ P('hollow_spring','Hollow rubber spring',lathe(p,'y',30).translate(x,0,z),{mat:'rubber',cat:[pg,no],ex:[0,.05,0]},()=>F('hollow rubber spring',12,34,[x,y1+.007,z],[0,1,0],{cat:[pg,sc],ex:.14}));};
+const shock=(x,lo,hi,z,s,pg,tilt=0)=>asm('damper','Shock absorber',{basis:'derived',partNo:'637962-2',source:`Volvo part 637962-2, Volvo C3-series parts catalogue page ${pg}. Shape and position are modelled by eye.`,explode:[0,0,s*.12]},()=>{const L=Math.hypot(hi-lo,tilt),a=-Math.atan2(tilt,hi-lo);
+  asm('f','x',{virtual:1,at:[x,lo,z],rot:[0,0,a]},()=>{P('tube','Shock absorber tube',cyl(.024,L*.50).translate(0,L*.33,0),{mat:'under'});P('rod','Shock absorber rod',cyl(.0065,L*.40).translate(0,L*.76,0),{mat:'chrome',ex:[0,.09,0]});P('shield','Shock absorber dust shield',ring(.0285,.0265,L*.42).translate(0,L*.72,0),{mat:'under',ex:[0,.18,0]});
+   for(const [k,yy] of[['lower',0],['upper',L]]){const ex=k==='upper'?.2:-.03;P('eye_'+k,`Shock absorber eye, ${k}`,ring(.0195,.0145,.028,'z').translate(0,yy,0),{mat:'steel',ex:[0,ex,0]});for(const w of[1,-1])P(`bush_${k}_${w>0?'outer':'inner'}`,`Shock absorber bushing, ${k}, ${w>0?'outer':'inner'}`,ring(.0144,.0062,.017,'z').translate(0,yy,s*w*.0095),{mat:'rubber',cat:[pg,'640739-9'],ex:[0,ex,s*w*.05]});
+    P('pin_'+k,`Shock absorber mounting stud, ${k}`,cyl(.006,.075,'z',14).translate(0,yy,-s*.010),{mat:'steel',ex:[0,ex,-s*.05]});F(`shock absorber, ${k}`,12,0,[0,yy,s*.0185],[0,0,s],{type:'nut',cat:[pg,{nut:'950366-5',washer:'120802-4'}]})}})});
+
+/* front axle and the single rear axle: springs with eyes under the axle */
+const sprung=(end,side,s,front,o)=>asm(`/suspension.${end}.${side}`,`Suspension, ${tag(end)} ${side}`,{system:'suspension',at:[0,0,s*SPRING_Z],basis:'derived',source:`Layout from the Volvo C3-series parts catalogue page ${front?'72-403':'73-409'}. Positions are modelled by eye.`,explode:[0,.02,0]},()=>{const f=front?1:-1,pg=front?'72-403':'73-409',L=.56,y=AY-.055,X=L+.012,ey=y+.067;leafPack(s,{y,half:L,leaves:o.leaves,no:o.no,pg:o.lpg,sp:pg});
+  const n=o.leaves.length,by=y-n*.0072-.004;
+  if(front){P('spring_plate','Spring plate',move(box(.13,.010,.10),0,by-.003,0),{mat:'steel',cat:[pg,'1561297-1'],ex:[0,-.12,0]});P('spring_pad','Spring pad on the axle',join(box(.13,.014,.10).translate(0,AY+.050,0),box(.12,.012,.066).translate(0,AY-.047,0)),{mat:'axle',ex:[0,.04,0]})}
+  else P('spring_plate','Spring plate',move(box(.13,.012,.10),0,AY+.050,0),{mat:'steel',cat:[pg,'1561287-2'],ex:[0,.06,0]});
+  for(const e of[1,-1]){const a=.040,t=front?by-.014:AY+.064,b=front?AY+.078:by-.026,d=front?-1:1;P('u_bolt_'+(e>0?'front':'rear'),`Spring U-bolt, ${e>0?'front':'rear'}`,pipe([[e*.052,b,-a],[e*.052,(t+b)/2,-a],[e*.052,t-d*.010,-a],[e*.052,t,-a+.010],[e*.052,t,0],[e*.052,t,a-.010],[e*.052,t-d*.010,a],[e*.052,(t+b)/2,a],[e*.052,b,a]],.0065,{n:50}),{mat:'zinc',cat:[pg,front?(n<8?'947740-7':'948025-2'):'948026-0'],ex:[0,d*.14,0]},()=>{for(const z of[-a,a])F('spring U-bolt',14,0,[e*.052,front?AY+.057:by,z],[0,-d,0],{type:'nut',washer:false,ex:.16,cat:[pg,'961995-8']})})}
+  if(!front)P('lower_plate','Spring seat under the axle',box(.12,.012,.066).translate(0,AY-.047,0),{mat:'axle'});
+  // stop plate and hollow rubber spring between the axle and the frame
+  P('stop_plate','Stop plate',move(box(.105,.006,.085),front?.0:0,AY+(front?.080:.076),0),{mat:'steel',cat:[pg,front?(s<0?'643816-2':'643817-0'):'1561294-8'],ex:[0,.08,0]},()=>front?FL('stop plate',[[.04,AY+.083,.030],[-.04,AY+.083,.030],[0,AY+.083,-.032]],8,22,[0,1,0],{type:'screw',cat:[pg,'950143-8']}):FL('stop plate',[[.04,AY+.079,0],[-.04,AY+.079,0]],8,22,[0,1,0],{type:'screw',cat:[pg,'950145-3']}));
+  hollow(0,.690,.812,0,pg,n<8||!front&&n===8&&!o.b?'639035-5':'1560493-7',3,{bolt:'955560-8',washer:'940280-1'});
+  // fixed end at the front of the spring, shackle at the rear
+  P('hanger_fixed','Spring bracket on the frame, front end',join(...[1,-1].map(k=>move(ext(front?[[-.03,-.028],[.03,-.028],[.08,.255],[-.09,.255]]:[[-.03,-.125],[.03,-.125],[.08,.255],[-.09,.255]],.006,[circ(.0082,14,0,0)]),X,ey,k*.0425)),box(.11,.006,.085).translate(X,ey+.235,0)),{mat:'frame',ex:[0,.08,0]},()=>FL('spring bracket',[[X-.05,ey+.245,s*.0455],[X+.04,ey+.245,s*.0455]],10,28,[0,0,s]));
+  for(const w of[1,-1])P('shackle_'+(w>0?'right':'left'),`Spring shackle, ${w>0?'right':'left'}`,move(ext(rrect(-.018,-.018,.018,.088,.0175,6),.006,[circ(.0082,14),circ(.0082,14,0,.07)]),-X,ey,w*.0415),{mat:'steel',cat:[pg,'643634-9'],ex:[0,0,w*.1]});
+  P('anchorage','Spring anchorage, rear',join(ring(.0195,.0135,.066,'z'),box(.09,.008,.15).translate(0,.024,0)),{at:[-X,ey+.07,0],mat:'steel',cat:[pg,'643322-1'],ex:[0,.08,0]},()=>FL('spring anchorage',[[-X-.03,ey+.090,.062],[-X+.03,ey+.090,.062],[-X-.03,ey+.090,-.062],[-X+.03,ey+.090,-.062]],10,28,[0,-1,0],{cat:[pg,{bolt:'955548-3',washer:'941909-4'}]}));
+  P('anchorage_bracket','Frame bracket over the spring anchorage',join(box(.10,.008,.15).translate(-X,ey+.103,0),...[1,-1].map(k=>box(.10,.14,.006).translate(-X,ey+.17,k*.028))),{mat:'frame',ex:[0,.12,0]});
+  P('anchorage_bush','Spring anchorage bush',ring(.0133,.0085,.070,'z').translate(-X,ey+.07,0),{mat:'rubber',cat:[pg,'637790-7'],ex:[0,.08,s*.1]});for(const w of[1,-1])P('anchorage_washer_'+(w>0?'right':'left'),`Anchorage washer, ${w>0?'right':'left'}`,ring(.018,.0085,.003,'z').translate(-X,ey+.07,w*.0365),{mat:'zinc',cat:[pg,'641375-1'],ex:[0,.08,w*.12]});
+  F('spring shackle, upper',16,100,[-X,ey+.07,s*.0465],[0,0,s],{washer:false,nut:.093,nutWasher:false,ex:.16,size:'5/8 inch',cat:[pg,{bolt:'1561953-9',nut:'955829-7'}]});
+  if(front){shock(.115,AY+.01,AY+.335,s*.09,s,pg);P('shock_bracket_upper','Shock absorber bracket on the frame',join(box(.05,.07,.006).translate(.115,AY+.335,s*.045),box(.05,.006,.045).translate(.115,AY+.30,s*.03)),{mat:'frame',ex:[0,.1,0]});P('shock_bracket_lower','Shock absorber bracket on the axle',box(.115,.035,.012).translate(.075,AY+.01,s*.045),{mat:'axle',ex:[0,-.06,0]})}
+  else{shock(.12,AY+.01,AY+.315,s*.09,s,pg,.06);P('shock_bracket_upper','Shock absorber bracket on the frame',box(.05,.06,.006).translate(.18,AY+.315,s*.045),{mat:'frame',ex:[0,.1,0]});P('shock_bracket_lower','Shock absorber anchorage on the axle',box(.13,.05,.012).translate(.075,AY+.01,s*.045),{mat:'axle',cat:[pg,s<0?'643300-7':'643301-5'],ex:[0,-.06,0]},()=>FL('shock absorber anchorage',[[.03,AY+.022,s*.052],[.055,AY+.022,s*.052],[.03,AY-.003,s*.052]],10,0,[0,0,s],{type:'nut',cat:[pg,{nut:'950354-1',washer:'940097-9'}]}));
+   const a=[X,ey-.095,0],b=[.10,AY-.145,0],dx=b[0]-a[0],dy=b[1]-a[1];asm('reaction_rod','Reaction rod',{explode:[0,.10,s*.05]},()=>{
+    P('rod','Reaction rod',join(pipe([a,[(a[0]+b[0])/2,(a[1]+b[1])/2,0],b],.0145,{s:14}),...[a,b].map(p=>ring(.0245,.0135,.060,'z').translate(...p))),{mat:'under',cat:[pg,'643638-0']});
+    [a,b].forEach((p,i)=>{const k=i?'rear':'front';P('bush_'+k,`Reaction rod bush, ${k}`,ring(.0133,.0085,.070,'z').translate(...p),{mat:'rubber',cat:[pg,'637790-7'],ex:[0,0,s*.1]});F(`reaction rod, ${k}`,16,100,[p[0],p[1],s*.0465],[0,0,s],{washer:false,nut:.093,nutWasher:false,ex:.16,size:'5/8 inch',cat:[pg,{bolt:'1561953-9',nut:'955829-7'}]})});
+    P('axle_bracket','Reaction rod bracket on the axle',join(...[1,-1].map(k=>ext([[b[0]-.022,b[1]-.022],[b[0]+.022,b[1]-.022],[.07,AY-.02],[.0,AY-.02]],.006,[circ(.0082,14,b[0],b[1])]).translate(0,0,k*.0425))),{mat:'axle',ex:[0,-.05,0]})})}
+});
+
+/* 6x6: one leaf spring per side rocks on a shaft between the two rear axles. x: middle of the bogie */
+export const bogie=(x,c306)=>{const pg='73-411',H=.5,by=.655;
+ const rod=(id,name,a,b,s)=>asm(id,name,{basis:'derived',partNo:c306?'1566893-2':'1562270-7',source:`Volvo part ${c306?'1566893-2':'1562270-7'}, six per vehicle, Volvo C3-series parts catalogue page 73-411. Positions are modelled by eye.`,explode:[0,id==='rod_lower'?-.15:.15,0]},()=>{
+   P('rod','Reaction rod',join(pipe([a,a.map((v,i)=>(v+b[i])/2),b],.020,{s:16}),...[a,b].map(p=>ring(.031,.0205,.062,'z').translate(...p))),{mat:'under'});
+   [a,b].forEach((p,i)=>{const k=i?'inner':'outer';P('bush_'+k,`Reaction rod bush, ${k}`,ring(.0203,.0085,.070,'z').translate(...p),{mat:'rubber',cat:[pg,'1566892-4'],ex:[0,0,s*.1]});F(`reaction rod, ${k}`,16,105,[p[0],p[1],p[2]+s*.0465],[0,0,s],{washer:false,nut:.093,nutWasher:false,ex:.16,size:'5/8 inch',cat:['73-413',{bolt:'955600-2',nut:'949399-0'}]});
+    P('bracket_'+k,i?'Reaction rod bracket on the frame':'Reaction rod bracket on the axle',join(...[1,-1].map(w=>box(.055,i?.11:.075,.006).translate(p[0],p[1]+(id==='rod_lower'?(i?.045:.03):(i?.045:-.03)),p[2]+w*.0425))),{mat:i?'frame':'axle'})})});
+ for(const [side,s] of[['right',1],['left',-1]])asm('/suspension.bogie.'+side,`Rear bogie, ${side}`,{system:'suspension',at:[x,0,s*SPRING_Z],basis:'derived',source:'Layout from the Volvo C3-series parts catalogue page 73-411: one leaf spring per side rocks on a shaft between the two rear axles. Positions are modelled by eye.',explode:[0,-.1,s*.1]},()=>{
+  const n=5,t=.011,y0=by+.052;asm('spring','Rear leaf spring',{basis:'derived',partNo:c306?'1560661-9':'1560660-1',source:`Volvo part ${c306?'1560661-9':'1560660-1'}, Volvo C3-series parts catalogue page 73-411. The number of leaves is not listed; it is modelled by eye.`,explode:[0,.10,0]},()=>{for(let i=0;i<n;i++){const l=(H+.055)*(i<3?1:1-(i-2)*.25),yy=u=>y0+i*(t+.0004)-.034*(u/H)**2,p=[],q=[];for(let k=0;k<=18;k++){const u=-l+2*l*k/18;p.push([u,yy(u)+t/2]);q.push([u,yy(u)-t/2])}P('leaf_'+(i+1),`Spring leaf ${i+1}`,ext([...p,...q.reverse()],.070),{mat:'leaf',ex:[0,.035*i,0]})}});
+  const top=y0+(n-.5)*(t+.0004);P('spring_plate','Spring plate',box(.13,.010,.10).translate(0,top+.005,0),{mat:'steel',cat:[pg,'637862-4'],ex:[0,.32,0]});
+  for(const e of[1,-1]){const a=.0455,tp=top+.017,b=by-.058;P('u_bolt_'+(e>0?'front':'rear'),`Spring U-bolt, ${e>0?'front':'rear'}`,pipe([[e*.045,b,-a],[e*.045,by,-a],[e*.045,tp-.010,-a],[e*.045,tp,-a+.010],[e*.045,tp,0],[e*.045,tp,a-.010],[e*.045,tp-.010,a],[e*.045,by,a],[e*.045,b,a]],.0072,{n:50}),{mat:'zinc',cat:[pg,'948787-7'],ex:[0,.42,0]},()=>{for(const z of[-a,a])F('spring U-bolt',16,0,[e*.045,by-.036,z],[0,-1,0],{type:'nut',washer:false,ex:.12,cat:[pg,'961995-8']})})}
+  P('bearing_housing','Bogie bearing housing',join(ring(.042,.031,.095,'z',30),box(.13,.014,.115).translate(0,.040,0),...[1,-1].flatMap(e=>[1,-1].map(z=>box(.032,.075,.026).translate(e*.045,.002,z*.0455)))),{at:[0,by,0],mat:'cast',cat:[pg,'1560556-1']},()=>F('bogie bearing housing grease nipple',8,8,[0,by-.042,0],[0,-1,0],{washer:false,cat:[pg,'951739-2']}));
+  P('shaft','Bogie shaft',lathe([[0,-.17],[.030,-.17],[.030,-.075],[.034,-.072],[.034,-.060],[.0215,-.058],[.0215,.056],[.017,.058],[.017,.075],[0,.075]].map(([r,z])=>[r,z]),'z',28).rotateY(s>0?0:PI),{at:[0,by,0],mat:'steel',cat:[pg,'1560397-0'],ex:[0,0,-s*.25]});
+  P('protecting_ring','Bogie shaft protecting ring',ring(.045,.031,.006,'z',30),{at:[0,by,-s*.056],mat:'steel',cat:[pg,'1560395-4'],ex:[0,0,-s*.12]});P('seal','Bogie sealing ring',ring(.0405,.0325,.006,'z',28),{at:[0,by,-s*.049],mat:'rubber',cat:[pg,'959042-3'],ex:[0,0,-s*.09]});
+  for(const [k,w] of[['inner',-1],['outer',1]]){P('washer_'+k,`Bogie thrust washer, ${k}`,ring(.030,.0218,.002,'z',26),{at:[0,by,s*w*.0445],mat:'steel',cat:[pg,'1560396-2'],ex:[0,0,s*w*.07]});P('cone_'+k,`Bogie bearing inner ring, ${k}`,ring(.0255,.0218,.030,'z',26),{at:[0,by,s*w*.027],mat:'bearing',cat:[pg,'1560492-9'],ex:[0,0,s*w*.13]});P('needle_'+k,`Bogie needle roller bushing, ${k}`,bearing(.0308,.0257,.028,'z'),{at:[0,by,s*w*.027],mat:'bearing',cat:[pg,'1560491-1'],ex:[0,0,s*w*.16]})}
+  P('spacer','Bogie spacer tube',ring(.0255,.0218,.022,'z',26),{at:[0,by,0],mat:'steel',cat:[pg,'1565949-3'],ex:[0,-.1,0]});
+  P('nut_inner','Bogie shaft nut',gear(8,.027,.007,.0172,'z',.12),{at:[0,by,s*.0525],mat:'zinc',cat:[pg,'1561063-7'],ex:[0,0,s*.20]});P('lock_washer','Bogie lock washer',gear(14,.0275,.0014,.0172,'z',.12),{at:[0,by,s*.0568],mat:'zinc',cat:[pg,'907028-5'],ex:[0,0,s*.23]});P('nut_outer','Bogie shaft lock nut',gear(8,.027,.007,.0172,'z',.12),{at:[0,by,s*.0612],mat:'zinc',cat:[pg],ex:[0,0,s*.26]});
+  P('cap','Bogie bearing cap',lathe([[.030,0],[.046,0],[.046,.006],[.040,.028],[0,.032],[0,.029],[.037,.025],[.030,.004],[.030,0]],'z',30).rotateY(s>0?0:PI),{at:[0,by,s*.0478],mat:'cast',cat:[pg,'1560392-1'],ex:[0,0,s*.34]},()=>FC('bogie bearing cap',4,.0425,6,16,[0,by,s*.0545],'z',s,{a0:.78,cat:[pg,{bolt:'940102-7',washer:'941905-2'}]}));
+  P('frame_bracket','Bogie bracket on the frame',join(ext([[-.045,-.04],[.045,-.04],[.13,.225],[-.13,.225]],.012,[circ(.0305,20)]).translate(0,by,-s*.082),ext([[-.045,-.04],[.045,-.04],[.13,.225],[-.13,.225]],.012,[circ(.0305,20)]).translate(0,by,-s*.150)),{mat:'frame',ex:[0,.1,0]});
+  for(const [k,e] of[['front',1],['rear',-1]])asm(k,`Bogie parts at the ${k==='front'?'first':'second'} rear axle`,{explode:[e*.1,0,0]},()=>{const X=e*H;
+   P('slide_plate','Spring slide plate',join(box(.12,.010,.09),lathe([[0,-.045],[.03,-.045],[.03,.045],[0,.045]],'z',24).scale(1.5,.35,1).translate(0,.005,0)),{at:[X,AY+.064,0],mat:'steel',cat:[pg,s<0?'1563860-4':'1563861-2'],ex:[0,.05,0]},()=>FL('slide plate',[[X+.05,AY+.069,.035],[X-.05,AY+.069,.035],[X+.05,AY+.069,-.035],[X-.05,AY+.069,-.035]],10,0,[0,1,0],{type:'nut',cat:[pg,{nut:'955827-1',washer:'942336-9'}]}));
+   P('axle_pad','Slide plate pad on the axle',box(.12,.014,.09).translate(X,AY+.052,0),{mat:'axle'});
+   hollow(X,.755,.815,-s*.0,pg,'1562144-4',2,{bolt:'940160-5',nut:'950365-7'});
+   P('limit_cable','Axle limit cable',pipe([[X+e*.07,.90,s*.05],[X+e*.085,.80,s*.075],[X+e*.075,.70,s*.07],[X+e*.05,AY+.03,s*.055]],.006),{mat:'black',cat:[pg,'1560909-2'],ex:[e*.08,0,s*.1]},()=>F('axle limit cable',12,0,[X+e*.07,.90,s*.05],[0,1,0],{type:'nut',cat:[pg,{nut:'940176-1',washer:'1560915-9'}]}));
+   P('limit_cable_buffer','Limit cable rubber spacer',cyl(.02,.03).translate(X+e*.07,.883,s*.05),{mat:'rubber',cat:[pg,'39297-7'],ex:[e*.08,.08,s*.1]});
+   asm('s','x',{virtual:1,at:[X,0,0]},()=>shock(e*.10,AY+.0,.90,s*.105,s,pg,-e*.05));
+   P('shock_bracket','Shock absorber anchorage',box(.13,.05,.012).translate(X+e*.06,AY,s*.055),{mat:'axle',cat:[pg,s<0?'1560040-6':'1560041-4'],ex:[0,-.06,0]},()=>FL('shock absorber anchorage',[[X+e*.02,AY+.015,s*.062],[X+e*.05,AY+.015,s*.062],[X+e*.02,AY-.012,s*.062]],10,0,[0,0,s],{type:'nut',cat:[pg,{nut:'950354-1',washer:'940097-9'}]}));
+   P('shock_plate','Shock absorber attaching plate on the frame',box(.06,.07,.008).translate(X+e*.05,.90,s*.062),{mat:'frame',cat:[pg,s<0?'639161-9':'639162-7'],ex:[0,.1,0]},()=>FL('shock absorber attaching plate',[[X+e*.03,.925,s*.067],[X+e*.07,.925,s*.067]],10,30,[0,0,s],{cat:[pg,{bolt:'955538-4',washer:'942336-9'}]}));
+   rod('rod_lower','Reaction rod, lower',[X-e*.0,AY-.095,-s*.10],[e*.07,by-.09,-s*.115],s)});
+ });
+ asm('/suspension.bogie.centre','Rear bogie, upper reaction rods',{system:'suspension',at:[x,0,0],explode:[0,.2,0]},()=>{for(const [k,e] of[['front',1],['rear',-1]])rod('rod_'+k,`Reaction rod, upper, ${k==='front'?'first':'second'} rear axle`,[e*.5,AY+.235,-.20],[e*.07,.80,-.20],1);
+  P('cross_tube','Bogie cross tube',cyl(.030,.70,'z',24).translate(0,by,0),{mat:'frame',ex:[0,-.1,0]});});
+};
+
 /* complete axle. x: position, id: 'axle.front' style, front: steered */
-export const axle=(end,name,x,front,o={})=>asm('/axle.'+end,name,{system:'axles',at:[x,0,0],basis:'derived',source:'Position from the 2300 mm wheelbase and 1540 mm track in '+S.sheet,explode:[0,-.25,0]},()=>{const W=o.w||0; // extra half track
- const dz=.0;diff(dz,end);const f=front?1:-1;
- P('breather','Axle breather',join(move(cyl(.005,.024),0,AY+.2,-.06),move(cyl(.009,.012),0,AY+.215,-.06),pipe([[0,AY+.22,-.06],[0,AY+.25,-.07],[f*.02,AY+.29,-.12],[f*.03,AY+.31,-.2]],.004)),{mat:'brass',ex:[0,.14,0]});
- for(const [side,s] of[['right',1],['left',-1]])asm('housing.'+side,side==='right'?'Axle tube and shaft, right':'Axle tube and shaft, left',{explode:[0,0,s*.05]},()=>{
-  const key=end+'_'+side,E=front?.47:.60;
-  P('axle_tube','Axle tube',join(move(ring(.045,.037,E+W-.07,'z'),0,AY,s*(E+W+.07)/2),move(ring(front?.085:.075,.037,.012,'z'),0,AY,s*(E+W))),{mat:'axle',ex:[0,0,s*.05],basis:'approximate'});
-  P('half_shaft','Half shaft',move(join(cyl(.0165,(front?.50:.55)+W,'z',20),gear(18,.0185,.04,0,'z').translate(0,0,s*((front?.25:.275)+W/2-.02))),0,AY,s*((front?.52:.62)+W)/2),{mat:'gear',ex:[0,0,s*.45]});
-  P('shaft_seal','Half shaft seal',move(ring(.0365,.0175,.008,'z'),0,AY,s*(E+W-.03)),{mat:'rubber',ex:[0,0,s*.3]});
-  P('spring_pad','Spring pad',move(join(box(.12,.018,.075),box(.08,.04,.05).translate(0,-.02,0)),0,AY+.055,s*SPRING_Z),{mat:'axle',ex:[0,.03,0]});
-  if(!front)FC('portal housing to axle',8,.062,12,30,[0,AY,s*(E+W-.007)],'z',-s,{a0:.2});
-  if(front){asm(`/axle.${end}.swivel.${side}`,`Steering swivel, ${side}`,{system:'axles',at:[0,AY,s*(.53+W)],rot:[0,s>0?0:PI,0],explode:[0,0,.06]},()=>{
-    P('yoke','Axle end yoke',join(move(ring(.085,.05,.012,'z'),0,0,-.05),...[1,-1].map(k=>move(box(.05,.012,.055),0,k*.064,-.022)),...[1,-1].map(k=>move(ring(.027,.0145,.016,'y'),0,k*.068,0))),{mat:'axle'},()=>FC('swivel to axle',8,.074,10,28,[0,0,-.044],'z',1,{a0:.2}));
-    P('knuckle','Steering knuckle',join(lathe([[.079,-.01],[.098,-.01],[.098,.06],[.05,.064],[.05,.058],[.088,.05],[.082,.01],[.079,-.01]],'z'),...[1,-1].map(k=>move(ring(.03,.0145,.026,'y'),0,k*.098,0))),{mat:'axle',ex:[0,0,.12]},()=>FC('knuckle to portal housing',8,.075,12,32,[0,0,.052],'z',-1,{a0:.4}));
-    for(const [k,e] of[['upper',1],['lower',-1]]){P('kingpin_'+k,`King pin, ${k}`,move(join(cyl(.014,.055),move(cyl(.034,.008),0,e*.026,0)),0,e*.093,0),{mat:'steel',ex:[0,e*.13,0]},()=>FC(`king pin cap, ${k}`,4,.026,8,22,[0,e*.123,0],'y',e,{a0:.78}));
-      P('kingpin_bearing_'+k,`King pin bearing, ${k}`,move(bearing(.023,.0142,.014,'y'),0,e*.078,0),{mat:'bearing',ex:[0,e*.07,0]});
-      P('kingpin_shim_'+k,`King pin shim, ${k}`,move(ring(.034,.015,.001,'y'),0,e*.1155,0),{mat:'brass',ex:[0,e*.1,0]})}
-    P('grease_nipple','King pin grease nipple',move(join(cyl(.003,.012),ball(.0032,10,8).translate(0,.007,0)),0,.130,0),{mat:'brass',ex:[0,.2,0]});
-    asm(`/axle.${end}.cvjoint.${side}`,`CV joint, ${side}`,{explode:[0,0,.09]},()=>{
-     P('outer_race','CV joint outer race',join(lathe([[.034,-.022],[.046,-.022],[.047,.0],[.042,.022],[.02,.032],[.0165,.036],[.0165,.115],[0,.115]],'z'),lathe([[0,.024],[.036,.018],[.041,0],[.034,-.022]],'z')),{mat:'gear'});
-     P('inner_race','CV joint inner race',join(gear(6,.028,.024,.0168,'z',.25)),{mat:'gear',ex:[0,0,-.1]});
+export const axle=(end,name,x,front,o)=>{E46[end]=o.a;return asm('/axle.'+end,name,{system:'axles',at:[x,0,0],basis:'derived',partNo:o.a.no,source:`Volvo part ${o.a.no}, Volvo C3-series parts catalogue page ${o.a.p}. Position from the published wheelbase and the 1540 mm track in ${S.sheet}`,explode:[0,-.25,0]},()=>{
+ diff(end,front,o);const f=front?1:-1,A=o.a;
+ P('breather','Axle breather',join(move(cyl(.005,.024),0,AY+.2,.06),move(cyl(.009,.012),0,AY+.215,.06),pipe([[0,AY+.22,.06],[0,AY+.25,.07],[f*.02,AY+.29,.12],[f*.03,AY+.31,.2]],.004)),{mat:'brass',ex:[0,.14,0],note:'Not listed on the axle pages of the parts catalogue.'});
+ for(const [side,s] of[['right',1],['left',-1]])asm('housing.'+side,`Axle shaft, ${side}`,{explode:[0,0,s*.05]},()=>{
+  const key=end+'_'+side;
+  P('half_shaft',`Drive shaft, ${side}`,move(join(cyl(.0165,front?.50:.55,'z',20),gear(18,.0185,.04,0,'z').translate(0,0,s*((front?.25:.275)-.02))),0,AY,s*(front?.52:.62)/2),{mat:'gear',cat:[A.p,front?(s>0?'644069-7':'644070-5'):(s>0?A.sr||'642376-8':A.sl||'642377-6')],ex:[0,0,s*.45]});
+  if(front)P('bushing','Drive shaft bushing',move(ring(.036,.0168,.022,'z'),0,AY,s*.462),{mat:'brass',cat:[A.p,'639261-7'],ex:[0,0,s*.3]});else P('shaft_seal','Drive shaft X-ring',move(ring(.0205,.0168,.004,'z'),0,AY,s*.592),{mat:'rubber',cat:[A.p==='46-309'?'46-303':A.p,'944527-1'],ex:[0,0,s*.3]});
+  if(front){const K='46-323';asm(`/axle.${end}.swivel.${side}`,`Steering swivel, ${side}`,{system:'axles',at:[0,AY,s*.53],rot:[0,s>0?0:PI,0],explode:[0,0,.06]},()=>{
+    P('knuckle','Steering knuckle (bolted to the axle)',join(move(ring(.088,.048,.010,'z',36),0,0,-.049),...[1,-1].flatMap(k=>[move(box(.075,.020,.052),0,k*.108,-.024),move(ring(.030,.0085,.020,'y',24),0,k*.108,0),box(.075,.034,.012).translate(0,k*.096,-.049)]),...[1,-1].map(k=>ext(Array.from({length:12},(_,i)=>{const t=-.95+i*1.9/11;return[k*.100*Math.cos(t),.100*Math.sin(t)]}).concat(Array.from({length:12},(_,i)=>{const t=.95-i*1.9/11;return[k*.086*Math.cos(t),.086*Math.sin(t)]})),.030).translate(0,0,-.039))),{mat:'axle',cat:[K,'1562213-7'],catNote:'Holds the two guide pins that the wheel gear housing turns on.'},()=>{FC('steering knuckle to axle casing',8,.076,12,30,[0,0,-.066],'z',-1,{a0:.2,cat:[A.p,{bolt:'955561-6',washer:'940280-1'}]});F('steering stop',10,34,[-s*.095,-.02,-.014],[0,0,1],{washer:false,cat:[K,'951515-4']});F('steering stop lock',10,0,[-s*.095,-.02,-.0225],[0,0,1],{type:'nut',washer:false,cat:[K,'955835-4']})});
+    for(const [k,e,pn,sh] of[['upper',1,'642837-9','642851-0'],['lower',-1,'642850-2','642852-8']]){P('kingpin_'+k,`Guide pin (king pin), ${k}`,join(cyl(.0083,.052).translate(0,e*.107,0),ball(.0135,18,12).translate(0,e*.080,0)),{mat:'steel',cat:[K,pn],ex:[0,e*.13,0]});
+      P('kingpin_shell_'+k,`Guide pin bearing shell, ${k}`,ring(.0168,.0112,.014,'y',22).translate(0,e*.080,0),{mat:'brass',cat:[K,sh],ex:[0,e*.05,0]});
+      F(`guide pin, ${k}`,14,0,[0,e*.1185,0],[0,e,0],{type:'nut',washer:false,cat:[K,'950388-9'],ex:.1});
+      P('kingpin_seal_'+k,`Guide pin sealing ring, ${k}`,ring(.026,.0088,.003,'y',24).translate(0,e*.0957,0),{mat:'rubber',cat:[K,e>0?'946243-3':'946250-8'],ex:[0,e*.08,0]})}
+    P('protecting_casing','Guide pin protecting cap',lathe([[.0,.135],[.018,.135],[.020,.119],[.0185,.119],[.017,.133],[0,.133],[0,.135]].reverse()),{mat:'black',cat:[K,'637835-0'],ex:[0,.22,0]});
+    P('kingpin_shim','Guide pin shims',ring(.018,.0088,.0012,'y',22).translate(0,-.0975,0),{mat:'brass',cat:[K,'642848-6'],catNote:'As many as needed, 0.50, 0.60 and 0.80 mm thick.',ex:[0,-.09,0]});
+    P('kingpin_cover','Guide pin cover, lower',lathe([[.0,-.139],[.018,-.139],[.021,-.119],[.034,-.119],[.034,-.1185],[.019,-.1185],[.0165,-.1365],[0,-.1365],[0,-.139]].reverse().map(p=>p)),{mat:'axle',cat:[K,'642838-7'],ex:[0,-.2,0]},()=>FC('lower guide pin cover',4,.0275,8,22,[0,-.119,0],'y',-1,{washer:false,a0:.78,cat:[K,'940117-5']}));
+    P('grease_nipple_upper','Guide pin grease nipple, upper',move(join(cyl(.003,.012),ball(.0032,10,8).translate(0,.007,0)),0,.139,0),{mat:'brass',cat:[K,'951739-2'],ex:[0,.26,0]});P('grease_nipple_lower','Guide pin grease nipple, lower',move(join(cyl(.003,.012),ball(.0032,10,8).translate(0,-.007,0)),0,-.143,0),{mat:'brass',cat:[K,'951741-8'],ex:[0,-.26,0]});
+    asm(`/axle.${end}.cvjoint.${side}`,`CV joint, ${side}`,{basis:'derived',partNo:'642360-2',source:'Rzeppa joint, Volvo part 642360-2, Volvo C3-series parts catalogue page 46-323. Shape is modelled by eye.',explode:[0,0,.09]},()=>{
+     P('outer_race','CV joint outer race',join(lathe([[.034,-.022],[.046,-.022],[.047,.0],[.042,.022],[.02,.032],[.0165,.036],[.0148,.036],[.0148,.115],[0,.115]],'z'),lathe([[0,.024],[.036,.018],[.041,0],[.034,-.022]],'z')),{mat:'gear'});
+     P('inner_race','CV joint inner race',join(gear(6,.028,.024,.0168,'z',.25)),{mat:'gear',ex:[0,0,-.1]});P('thrust_washer','CV joint thrust washer',ring(.026,.0168,.0015,'z').translate(0,0,-.0135),{mat:'brass',cat:[A.p,'634581-3'],ex:[0,0,-.12]});P('retaining_ring','CV joint retaining ring',ring(.0195,.0168,.0015,'z').translate(0,0,.0135),{mat:'spring',cat:[A.p,'947614-4'],ex:[0,0,-.14]});
      P('cage','CV joint cage',lathe([[.029,-.011],[.0335,-.011],[.0365,0],[.0335,.011],[.029,.011],[.0315,0],[.029,-.011]],'z'),{mat:'steel',ex:[0,0,-.06]});
      for(let i=0;i<6;i++)P('ball_'+(i+1),`CV joint ball ${i+1}`,ball(.008,14,10),{at:[.034*Math.cos(i*PI/3),.034*Math.sin(i*PI/3),0],mat:'bearing',ex:[.03*Math.cos(i*PI/3),.03*Math.sin(i*PI/3),-.05]})});
     asm(`/axle.${end}.cvboot.${side}`,`CV boot, ${side}`,{explode:[0,0,-.02]},()=>{
-     P('boot','CV boot',lathe([[.050,-.046],[.054,-.046],[.054,-.040],[.060,-.034],[.052,-.028],[.062,-.021],[.053,-.014],[.064,-.007],[.055,.0],[.066,.007],[.058,.014],[.072,.021],[.072,.030],[.069,.030],[.069,.023],[.055,.0],[.050,-.03],[.050,-.046]],'z',40),{mat:'rubber',ex:[0,0,-.05]});
-     P('clamp_inner','CV boot clamp, inner',move(ring(.0555,.054,.006,'z'),0,0,-.043),{mat:'zinc',ex:[0,0,-.09]});P('clamp_outer','CV boot clamp, outer',move(ring(.0735,.072,.007,'z'),0,0,.0255),{mat:'zinc',ex:[0,0,.03]})});
-    P('steering_arm','Steering arm',move(ext([[-.03,-.02],[.0,-.03],[.03,-.02],[.03,.02],[-.02,.025],[-.16,.018],[-.175,0],[-.16,-.018]],.022,[circ(.009,14,-.158,0)]).rotateX(PI/2),-.01,-.135,-.015),{mat:'axle',ex:[0,-.12,0]},()=>FL('steering arm',[[-.03,-.147,-.024],[.012,-.147,-.024],[-.03,-.147,-.002],[.012,-.147,-.002]],12,34,[0,-1,0]))})}
-  asm('wheel_end',`Wheel end frame`,{virtual:1,at:[0,0,s*(.77+W)],rot:[0,s>0?0:PI,0],explode:[0,0,.12]},()=>wheelEnd(end,side,key));
-  if(!o.noSpring){asm(`/suspension.${end}.${side}`,`Suspension, ${end.replace('_',' ')} ${side}`,{system:'suspension',at:[0,0,s*SPRING_Z],explode:[0,.02,0]},()=>{const y=AY+.112,L=.56;leafPack(s,{y});
-   P('u_bolt_plate','U-bolt plate',move(box(.13,.012,.10),0,AY-.065,0),{mat:'steel',ex:[0,-.1,0]});
-   for(const e of[1,-1]){P('u_bolt_'+(e>0?'front':'rear'),`Spring U-bolt, ${e>0?'front':'rear'}`,(()=>{const a=.037,t=y+.02,b=AY-.1;return pipe([[e*.05,b,-a],[e*.05,(t+b)/2,-a],[e*.05,t-.008,-a],[e*.05,t,-a+.008],[e*.05,t,0],[e*.05,t,a-.008],[e*.05,t-.008,a],[e*.05,(t+b)/2,a],[e*.05,b,a]],.0065,{n:50})})(),{mat:'zinc',ex:[0,.14,0]},()=>{for(const z of[-.037,.037])F('spring U-bolt',14,0,[e*.05,AY-.071,z],[0,-1,0],{type:'nut',ex:.16})})}
-   P('bump_stop','Bump stop',lathe([[.028,0],[.026,.02],[.018,.045],[0,.05],[0,0]].map(([r,v])=>[r,-v]).reverse(),'y').translate(0,.80,0),{mat:'rubber',ex:[0,.06,0]},()=>F('bump stop',10,25,[0,.80,0],[0,1,0]));
-   const sx=f*-1; // shackle end faces the middle of the vehicle for front, tail for rear
-   const e=front?-1:-1;
-   P('hanger_fixed','Spring hanger, fixed end',(()=>{const px=-e*(L+.012),g=[1,-1].map(k=>move(ext([[-.03,.0],[.03,0],[.045,.085],[-.045,.085]],.006,[circ(.0082,14,0,.02)]),px,y+.047,k*.0385));return join(g)})(),{mat:'frame',ex:[0,.08,0]},()=>FL('spring hanger',[[-e*(L+.012)-.03,y+.118,-.0415],[-e*(L+.012)+.03,y+.118,-.0415]],10,28,[0,0,-1]));
-   P('shackle','Spring shackle',join(...[1,-1].map(k=>move(ext(rrect(-.018,-.018,.018,.088,.0175,6),.006,[circ(.0082,14),circ(.0082,14,0,.07)]),e*(L+.012),y+.067,k*.0385))),{mat:'steel',ex:[0,.0,.1]});
-   P('shackle_hanger','Shackle hanger tube',move(ring(.018,.0085,.07,'z'),e*(L+.012),y+.137,0),{mat:'frame',ex:[0,.08,0]});
-   F('shackle, upper',16,95,[e*(L+.012),y+.137,s*.042],[0,0,s],{nut:.084,ex:.16});
-   asm('damper','Shock absorber',{explode:[f*.12,0,s*.06]},()=>{const q=f*.13,z=s*-.075;
-    P('tube','Shock absorber tube',move(cyl(.024,.17),q,AY+.075,z),{mat:'under'});P('rod','Shock absorber rod',move(cyl(.0065,.14),q,AY+.22,z),{mat:'chrome',ex:[0,.09,0]});P('shield','Shock absorber dust shield',move(ring(.0285,.0265,.15),q,AY+.215,z),{mat:'under',ex:[0,.18,0]});
-    for(const [k,yy] of[['lower',AY-.025],['upper',AY+.305]]){P('eye_'+k,`Shock absorber eye, ${k}`,move(ring(.017,.0115,.028,'z'),q,yy,z),{mat:'steel',ex:[0,k==='upper'?.2:-.03,0]});P('bush_'+k,`Shock absorber bush, ${k}`,move(ring(.0114,.0062,.034,'z'),q,yy,z),{mat:'rubber',ex:[0,k==='upper'?.2:-.03,.05]});F(`shock absorber, ${k}`,12,60,[q,yy,z+.019],[0,0,1],{nut:.038})}
-    P('bracket_lower','Shock absorber bracket, lower',move(box(.05,.05,.006),q*.75,AY-.03,z-.021),{mat:'axle',ex:[0,-.06,0]})})})}
+     P('boot','CV boot',lathe([[.0175,-.105],[.024,-.105],[.026,-.092],[.034,-.086],[.028,-.077],[.041,-.069],[.034,-.060],[.0475,-.052],[.040,-.043],[.052,-.034],[.0475,-.026],[.0505,-.018],[.0505,.004],[.0482,.004],[.0482,-.018],[.036,-.043],[.030,-.060],[.024,-.077],[.0175,-.092],[.0175,-.105]],'z',40),{mat:'rubber',cat:[A.p,'1563012-2'],ex:[0,0,-.05]});
+     P('clamp_inner','CV boot clamp, inner',move(ring(.0255,.0242,.006,'z'),0,0,-.099),{mat:'zinc',ex:[0,0,-.09]});P('clamp_outer','CV boot clamp, outer',move(ring(.052,.0507,.007,'z'),0,0,-.007),{mat:'zinc',ex:[0,0,.03]})})})}
+  asm('wheel_end',`Wheel end frame`,{virtual:1,at:[0,0,s*.77],rot:[0,s>0?0:PI,0],explode:[0,0,.12]},()=>wheelEnd(end,side,key,front,s));
+  if(o.leaves)sprung(end,side,s,front,o);
  });
- if(front)asm('/steering.tierod','Tie rod',{system:'steering',explode:[-.2,-.06,0]},()=>{const y=AY-.165,x=-.168,z=.515+W;
-  P('tube','Tie rod tube',move(cyl(.0145,2*z-.12,'z'),x,y,0),{mat:'steel'});
-  for(const [k,s] of[['right',1],['left',-1]]){P('end_'+k,`Tie rod end, ${k}`,join(move(cyl(.0095,.09,'z'),x,y,s*(z-.05)),move(ball(.019),x,y,s*z),move(cone(.007,.0085,.045),x,y+.025,s*z)),{mat:'cast',ex:[0,0,s*.12]});P('boot_'+k,`Tie rod end boot, ${k}`,move(lathe([[.018,-.006],[.018,0],[.009,.012],[.008,.012],[.008,-.006],[.018,-.006]]),x,y+.017,s*z),{mat:'rubber',ex:[0,.04,s*.12]});
-   F(`tie rod end, ${k}`,14,0,[x,y+.047,s*z],[0,1,0],{type:'nut'});
-   P('clamp_'+k,`Tie rod clamp, ${k}`,move(ring(.019,.0148,.018,'z'),x,y,s*(z-.075)),{mat:'zinc',ex:[0,0,s*.05]},()=>F('tie rod clamp',8,30,[x+.012,y-.018,s*(z-.075)],[1,0,0],{nut:.024}))}});
- const nm=end.replace('_',' ');asm('/brakes.lines.'+end,`Brake lines, ${nm} axle`,{system:'brakes',explode:[f*.1,.08,0]},()=>{
-  P('tee','Brake line tee',move(join(box(.022,.016,.03),cyl(.006,.02).translate(0,.014,0)),f*.04,AY+.19+.004,0),{mat:'brass'},()=>F('brake line tee',6,24,[f*.054,AY+.194,0],[f,0,0]));
-  asm('/brakes.hoses.'+end,`Brake hoses, ${nm} axle`,{},()=>{P('centre','Flexible brake hose to frame',pipe([[f*.04,AY+.21,0],[f*.07,AY+.25,.03],[f*.13,AY+.26,.12],[f*.14,AY+.25,.3]],.0055),{mat:'rubber',ex:[0,.1,0]});
-  if(front)for(const [k,s] of[['right',1],['left',-1]])P(k,`Flexible brake hose, ${k} wheel`,pipe([[f*.05,AY+.03,s*(.46+W)],[f*.09,AY+.08,s*(.52+W)],[f*.08,AY+.05,s*(.62+W)],[f*.02,HY+.118,s*(.68+W)]],.005),{mat:'rubber',ex:[0,.08,s*.15]})});
-  for(const [k,s] of[['right',1],['left',-1]])P('pipe_'+k,`Brake pipe, ${k}`,pipe([[f*.04,AY+.194,s*.015],[f*.04,AY+.15,s*.10],[f*.045,AY+.045,s*.2],[f*.05,AY+.03,s*.36],[f*.05,AY+.03,s*(.46+W)]],.0025,{s:6}),{mat:'copper',ex:[0,.04,s*.1]});
+ if(front)asm('/steering.tierod','Track rod',{system:'steering',basis:'derived',partNo:'1562017-2',source:'Volvo part 1562017-2, Volvo C3-series parts catalogue page 61-377. Shape and position are modelled by eye.',explode:[.2,-.06,0]},()=>{const y=HY-.03,x=.193,z=.515;
+  P('tube','Track rod tube',move(cyl(.0145,2*z-.23,'z'),x,y,0),{mat:'steel',cat:['64-387','1562859-7']});
+  for(const [k,s] of[['right',1],['left',-1]]){P('end_'+k,s>0?'Track rod end, right, with joint for the steering rod':'Track rod end, left',join(move(cyl(.0095,.17,'z'),x,y,s*(z-.085)),move(ball(.019),x,y,s*z),move(cone(.0075,.0085,.055),x,y+.030,s*z),...(s>0?[move(ball(.019),x,y,z-.085),move(cone(.0075,.0085,.055),x,y+.030,z-.085)]:[])),{mat:'cast',cat:['64-387',s>0?'1562857-1':'1562858-9'],ex:[0,0,s*.12]});P('boot_'+k,`Track rod end boot, ${k}`,move(lathe([[.018,-.004],[.018,0],[.009,.007],[.0085,.007],[.0085,-.004],[.018,-.004]]),x,y+.017,s*z),{mat:'rubber',ex:[0,.04,s*.12]});
+   F(`track rod end, ${k}`,14,0,[x,HY+.017,s*z],[0,1,0],{type:'nut',cat:['61-377',{nut:'950376-4',washer:'955898-2'}]});
+   P('clamp_'+k,`Track rod clamp, ${k}`,move(ring(.019,.0148,.018,'z'),x,y,s*(z-.13)),{mat:'zinc',cat:['64-387','1562860-5'],ex:[0,0,s*.05]},()=>F('track rod clamp',8,30,[x+.012,y-.018,s*(z-.13)],[1,0,0],{nut:.024}))}});
+ const nm=tag(end);asm('/brakes.lines.'+end,`Brake lines, ${nm} axle`,{system:'brakes',explode:[f*.1,.08,0]},()=>{const bp=front?'51-345':'51-347';
+  P('tee',front?'Brake line manifold':'Brake line union',move(join(box(.022,.016,.05),cyl(.006,.02).translate(0,.014,.014),cyl(.006,.02).translate(0,.014,-.014)),f*.03,AY+.194+.004,0),{mat:'brass',cat:[bp,front?'677610-8':o.six?'87696-1':undefined]},()=>F('brake line union',6,24,[f*.044,AY+.194,0],[f,0,0],{cat:[bp,front?{bolt:'950046-3',washer:'941906-0'}:{}]}));
+  asm('/brakes.hoses.'+end,`Brake hoses, ${nm} axle`,{},()=>{for(const [i,k] of['centre','centre_2'].entries())P(k,`Flexible brake hose to frame ${i+1}`,pipe([[f*.03,AY+.21,.014-i*.028],[f*.06,AY+.25,.04-i*.02],[f*.12,AY+.26,.12-i*.02],[f*.13,AY+.25,.3-i*.03]],.0055),{mat:'rubber',cat:[bp,front?(i?'644246-1':'644245-3'):'644170-3'],ex:[0,.1,0]});
+  if(front)for(const [k,s] of[['right',1],['left',-1]])for(const i of[0,1])P(k+(i?'_2':''),`Flexible brake hose ${i+1}, ${k} wheel`,pipe([[-.04-i*.03,AY+.07,s*.43],[-.09-i*.03,AY+.13,s*.50],[-.10-i*.02,AY+.09,s*.60],[-.08-i*.02,AY+.03,s*.665]],.005),{mat:'rubber',cat:[bp,'644171-1'],ex:[0,.08,s*.15]})});
+  for(const [k,s] of[['right',1],['left',-1]])for(const i of front?[0,1]:[0])P('pipe_'+k+(i?'_2':''),`Brake pipe${front?' '+(i+1):''}, ${k}`,pipe(front?[[.03,AY+.194-i*.004,s*.028],[-.01,AY+.18,s*.12],[-.03-i*.01,AY+.075,s*.24],[-.04-i*.02,AY+.066,s*.36],[-.04-i*.03,AY+.07,s*.43]]:[[f*.03,AY+.194,s*.028],[f*.035,AY+.17,s*.10],[f*.05,AY+.07,s*.24],[f*.055,AY+.052,s*.40],[f*.05,AY+.052,s*.55],[f*.03,AY+.02+HY-HY,s*.60],[0,HY+.19,s*.655]],.0025,{s:6}),{mat:'copper',cat:[bp,'954313-3'],ex:[0,.04,s*.1]});
  });
-});
+})};

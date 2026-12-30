@@ -44,6 +44,7 @@ export function workshop(app, version, go) {
     const p = viewer?.model.parts.get(part), b = BASIS[p?.basis] ?? BASIS.approximate, f = p?.fastener;
     const used = fixes.filter(g => g.steps.some(s => Object.values(s.parts ?? {}).flat().some(sel => matches(part, sel))));
     return h('section.part', h('h3', p?.name ?? part), h('p', h('strong', b[0]), '. ', b[1], p?.source && ` Source: ${typeof p.source === 'string' ? p.source : p.source.title ?? ''}`),
+      p?.partNo && h('p', `Volvo part number ${p.partNo}`),
       p?.note && h('p', p.note),
       f && h('p', 'Fastener: ', typeof f === 'string' ? f : [f.thread, f.length && `${f.length} long`, f.head].filter(Boolean).join(', ')),
       used.length && !guide && h('p', 'Fixes that involve this part: ', used.map((g, i) => [i ? ', ' : '', h('a', { href: `/${version.id}/fix/${g.id}` }, g.title)])),
@@ -60,7 +61,7 @@ export function workshop(app, version, go) {
   };
   const partList = () => {
     if (!viewer) return h('p.empty', 'The parts list appears when the 3D model is ready.');
-    const q = query.toLowerCase(), hit = parts.filter(p => !q || `${p.name} ${p.id}`.toLowerCase().includes(q)), by = Map.groupBy(hit, p => p.system ?? 'other');
+    const q = query.toLowerCase(), hit = parts.filter(p => !q || `${p.name} ${p.id} ${p.partNo ?? ''}`.toLowerCase().includes(q)), by = Map.groupBy(hit, p => p.system ?? 'other');
     if (!hit.length) return h('p.empty', 'No part with that name.');
     return [...by].sort((a, b) => a[0].localeCompare(b[0])).map(([s, l]) => {
       const d = h('details', { open: !!q || l.some(p => p.id === part) }, h('summary', systemName(s), h('small', ` ${l.length} parts`)));
@@ -75,7 +76,7 @@ export function workshop(app, version, go) {
     const t = (id, n) => h('button', { 'aria-pressed': String(tab === id), onclick: () => { tab = id; query = ''; draw(); } }, n);
     panel.replaceChildren(...[h('div.tabs', t('fixes', `Fixes (${fixes.length})`), t('parts', viewer ? `Parts (${parts.length})` : 'Parts')),
       part && partCard(),
-      h('input', { type: 'search', id: 'search', 'aria-label': tab === 'fixes' ? 'Search fixes by symptom' : 'Search parts', placeholder: tab === 'fixes' ? 'What is wrong with it?' : 'Part name', oninput: e => { query = e.target.value; fill(); } }), list].filter(Boolean));
+      h('input', { type: 'search', id: 'search', 'aria-label': tab === 'fixes' ? 'Search fixes by symptom' : 'Search parts', placeholder: tab === 'fixes' ? 'What is wrong with it?' : 'Part name or Volvo number', oninput: e => { query = e.target.value; fill(); } }), list].filter(Boolean));
     fill();
   }
 

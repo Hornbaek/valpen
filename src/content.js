@@ -13,7 +13,7 @@ export const STATUS = {
 };
 export const BASIS = {
   sourced: ['From documentation', 'Shape and size follow a documented source.'],
-  derived: ['Worked out', 'Calculated from documented measurements of nearby parts.'],
+  derived: ['Partly documented', 'A source confirms the part or one of its figures. The shape is drawn by eye, so do not measure from it.'],
   approximate: ['Approximate', 'Drawn to show where the part sits. Do not measure or order from it.'],
 };
 export const LEVEL = ['', 'Easy', 'Basic tools and care', 'Some experience', 'Experienced', 'Workshop job'];
