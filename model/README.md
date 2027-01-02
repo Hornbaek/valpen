@@ -40,6 +40,10 @@ Left out on purpose: the optional water seal kit for the brake drums (page 51-34
 
 Known doubts: the end of the track rod that carries the steering rod joint, the height of the C303 rear reaction rods, the mounting angle of the brake boosters, the leaf count of the 6x6 rear spring, and the straight frame rails, which curve over the axles on the real vehicle. Left-hand drive numbers are used where the catalogue lists both.
 
+### Checked against photos
+
+The front of the cab seen from the side (slope and foot of the windscreen, the shelf in front of it, the front edge of the doors and roof) was read off profile photos on [c303.de](https://www.c303.de/c303-en/what-c303.htm). Expect it to be off by up to about 2 cm. The dashboard and the brake fluid reservoirs were moved to fit behind it, not checked.
+
 ## Correcting a part
 
 Change the shape or figure, set `basis` and `source` (or `cat: ['page', 'part number']` for the parts catalogue), run the build and open a pull request. Keep existing ids: the repair guides point at them. A photo with a ruler next to the part, or a page number in the Volvo manual, is the best source.
